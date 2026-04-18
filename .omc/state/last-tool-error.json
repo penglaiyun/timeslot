@@ -1,7 +1,7 @@
 {
   "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"cd \\\"F:/Work/Console\\\" && npm run build\",\"timeout\":120000,\"description\":\"Run production build to verify everything compiles\"}",
-  "error": "Exit code 2\n\n> time-console@0.1.0 build\n> tsc -b && vite build\n\nsrc/main.tsx(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './index.css'.",
-  "timestamp": "2026-04-18T12:21:32.702Z",
+  "tool_input_preview": "{\"command\":\"cd F:/Work/Console && npm run build 2>&1\",\"timeout\":120000,\"description\":\"Run production build\"}",
+  "error": "Exit code 2\n\n> time-console@0.1.0 build\n> tsc -b && vite build\n\nsrc/components/dashboard/Dashboard.tsx(12,9): error TS6133: 'schedules' is declared but its value is never read.",
+  "timestamp": "2026-04-18T12:46:43.846Z",
   "retry_count": 1
 }

@@ -8,10 +8,73 @@
       "status": "completed",
       "completed_at": "2026-04-18T12:22:34.420Z",
       "duration_ms": 206764
+    },
+    {
+      "agent_id": "a5fb953f9c9c27a97",
+      "agent_type": "general-purpose",
+      "started_at": "2026-04-18T12:24:10.387Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-18T12:25:55.747Z",
+      "duration_ms": 105360
+    },
+    {
+      "agent_id": "a485b754117ee53ce",
+      "agent_type": "general-purpose",
+      "started_at": "2026-04-18T12:26:50.756Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-18T12:28:49.516Z",
+      "duration_ms": 118760
+    },
+    {
+      "agent_id": "a12995ea7fe6f6eae",
+      "agent_type": "general-purpose",
+      "started_at": "2026-04-18T12:29:55.069Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-18T12:32:10.723Z",
+      "duration_ms": 135654
+    },
+    {
+      "agent_id": "a453fba40358d9bb6",
+      "agent_type": "general-purpose",
+      "started_at": "2026-04-18T12:33:01.879Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-18T12:34:04.755Z",
+      "duration_ms": 62876
+    },
+    {
+      "agent_id": "a77720bedb015ecc5",
+      "agent_type": "general-purpose",
+      "started_at": "2026-04-18T12:34:42.192Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-18T12:37:33.536Z",
+      "duration_ms": 171344
+    },
+    {
+      "agent_id": "abdf80c1c22ca6f6e",
+      "agent_type": "general-purpose",
+      "started_at": "2026-04-18T12:38:37.985Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-18T12:41:24.961Z",
+      "duration_ms": 166976
+    },
+    {
+      "agent_id": "a25544483344da1af",
+      "agent_type": "general-purpose",
+      "started_at": "2026-04-18T12:42:48.375Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-18T12:47:29.886Z",
+      "duration_ms": 281511
     }
   ],
-  "total_spawned": 1,
-  "total_completed": 1,
+  "total_spawned": 8,
+  "total_completed": 8,
   "total_failed": 0,
-  "last_updated": "2026-04-18T12:22:34.526Z"
+  "last_updated": "2026-04-18T12:47:29.996Z"
 }

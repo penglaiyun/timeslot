@@ -4,7 +4,8 @@
       "Bash(bash \"C:/Users/Administrator/.claude/plugins/cache/claude-plugins-official/superpowers/5.0.6/skills/brainstorming/scripts/start-server.sh\" --project-dir \"f:/Work/Console\")",
       "Bash(npm install *)",
       "Bash(npm run *)",
-      "Bash(timeout 10 npx vite --host)"
+      "Bash(timeout 10 npx vite --host)",
+      "Bash(npx tsc *)"
     ]
   }
 }
