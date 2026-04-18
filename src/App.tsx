@@ -4,11 +4,7 @@ import { TimerBar } from './components/layout/TimerBar';
 import { Dashboard } from './components/dashboard/Dashboard';
 import { Timeline } from './components/timeline/Timeline';
 import { Reports } from './components/reports/Reports';
-
-// Placeholder pages - will be implemented in later tasks
-function SettingsPlaceholder() {
-  return <div className="p-6 text-center text-gray-500">Settings (coming soon)</div>;
-}
+import { Settings } from './components/settings/Settings';
 
 export default function App() {
   return (
@@ -21,7 +17,7 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/timeline" element={<Timeline />} />
             <Route path="/reports" element={<Reports />} />
-            <Route path="/settings" element={<SettingsPlaceholder />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
