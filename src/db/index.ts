@@ -8,7 +8,7 @@ export class TimeConsoleDB extends Dexie {
   settings!: Table<Settings, string>;
 
   constructor() {
-    super('time-console');
+    super('timeslot');
     this.version(1).stores({
       projects: 'id, status, deadline',
       timeEntries: 'id, projectId, startTime, endTime',

@@ -16,7 +16,7 @@ export function Navbar() {
   return (
     <nav className="bg-slate-800 px-4 py-2 flex items-center justify-between">
       <div className="flex items-center gap-4">
-        <span className="text-white font-bold text-sm">⏱ TimeConsole</span>
+        <span className="text-white font-bold text-sm">⏱ TimeSlot</span>
         <div className="flex gap-0.5">
           {navItems.map(item => (
             <Link
