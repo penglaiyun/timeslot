@@ -3,11 +3,9 @@ import { Navbar } from './components/layout/Navbar';
 import { TimerBar } from './components/layout/TimerBar';
 import { Dashboard } from './components/dashboard/Dashboard';
 import { Timeline } from './components/timeline/Timeline';
+import { Reports } from './components/reports/Reports';
 
 // Placeholder pages - will be implemented in later tasks
-function ReportsPlaceholder() {
-  return <div className="p-6 text-center text-gray-500">Reports (coming soon)</div>;
-}
 function SettingsPlaceholder() {
   return <div className="p-6 text-center text-gray-500">Settings (coming soon)</div>;
 }
@@ -22,7 +20,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/timeline" element={<Timeline />} />
-            <Route path="/reports" element={<ReportsPlaceholder />} />
+            <Route path="/reports" element={<Reports />} />
             <Route path="/settings" element={<SettingsPlaceholder />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
