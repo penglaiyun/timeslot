@@ -1,0 +1,191 @@
+<h2>报告统计页</h2>
+<p class="subtitle">按周/月查看各项目的时间投入分布和趋势</p>
+
+<div class="mockup">
+  <div class="mockup-header">报告 — 周报视图</div>
+  <div class="mockup-body" style="background:#f8fafc;padding:16px;">
+    <!-- Controls -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:10px;cursor:pointer;color:#6366f1;">← 上一周</span>
+        <span style="font-size:13px;font-weight:bold;">4月14日 - 4月20日</span>
+        <span style="font-size:10px;cursor:pointer;color:#6366f1;">下一周 →</span>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <div style="background:#6366f1;color:#fff;padding:3px 8px;border-radius:4px;font-size:9px;">周</div>
+        <div style="color:#64748b;padding:3px 8px;border-radius:4px;font-size:9px;border:1px solid #e2e8f0;">月</div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-size:9px;color:#64748b;">总工时</div>
+        <div style="font-size:20px;font-weight:bold;color:#1e293b;">24h</div>
+        <div style="font-size:9px;color:#10b981;">↑ 12% vs 上周</div>
+      </div>
+      <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-size:9px;color:#64748b;">活跃项目</div>
+        <div style="font-size:20px;font-weight:bold;color:#1e293b;">3</div>
+        <div style="font-size:9px;color:#64748b;">1 已暂停</div>
+      </div>
+      <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-size:9px;color:#64748b;">日均工时</div>
+        <div style="font-size:20px;font-weight:bold;color:#1e293b;">4.8h</div>
+        <div style="font-size:9px;color:#64748b;">目标 6h/天</div>
+      </div>
+      <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center;">
+        <div style="font-size:9px;color:#64748b;">完成率</div>
+        <div style="font-size:20px;font-weight:bold;color:#1e293b;">80%</div>
+        <div style="font-size:9px;color:#f59e0b;">计划 30h 实际 24h</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;">
+      <!-- Bar Chart - Daily breakdown -->
+      <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+        <div style="font-size:11px;font-weight:bold;margin-bottom:8px;">每日时间分布</div>
+        <!-- Simulated stacked bar chart -->
+        <div style="display:flex;align-items:flex-end;gap:8px;height:120px;padding-bottom:20px;position:relative;">
+          <!-- Y axis labels -->
+          <div style="position:absolute;left:0;top:0;bottom:20px;display:flex;flex-direction:column;justify-content:space-between;font-size:8px;color:#94a3b8;">
+            <span>6h</span><span>4h</span><span>2h</span><span>0</span>
+          </div>
+          <!-- Bars -->
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100px;margin-left:20px;">
+            <div style="background:#818cf8;height:33px;border-radius:3px 3px 0 0;"></div>
+            <div style="background:#fbbf24;height:17px;"></div>
+            <div style="font-size:8px;text-align:center;margin-top:3px;color:#64748b;">周一</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100px;">
+            <div style="background:#818cf8;height:50px;border-radius:3px 3px 0 0;"></div>
+            <div style="background:#34d399;height:33px;"></div>
+            <div style="font-size:8px;text-align:center;margin-top:3px;color:#64748b;">周二</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100px;">
+            <div style="background:#818cf8;height:33px;border-radius:3px 3px 0 0;"></div>
+            <div style="background:#fbbf24;height:33px;"></div>
+            <div style="background:#34d399;height:33px;"></div>
+            <div style="font-size:8px;text-align:center;margin-top:3px;color:#64748b;">周三</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100px;">
+            <div style="background:#818cf8;height:33px;border-radius:3px 3px 0 0;"></div>
+            <div style="background:#fbbf24;height:17px;"></div>
+            <div style="font-size:8px;text-align:center;margin-top:3px;color:#4f46e5;font-weight:bold;">周四</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100px;">
+            <div style="background:#818cf8;height:50px;border-radius:3px 3px 0 0;"></div>
+            <div style="background:#34d399;height:33px;"></div>
+            <div style="font-size:8px;text-align:center;margin-top:3px;color:#94a3b8;">周五</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100px;">
+            <div style="background:#fbbf24;height:33px;border-radius:3px 3px 0 0;"></div>
+            <div style="font-size:8px;text-align:center;margin-top:3px;color:#94a3b8;">周六</div>
+          </div>
+        </div>
+        <!-- Legend -->
+        <div style="display:flex;gap:12px;margin-top:6px;font-size:9px;color:#64748b;">
+          <span style="display:flex;align-items:center;gap:3px;"><span style="width:8px;height:8px;background:#818cf8;border-radius:2px;display:inline-block;"></span>Console</span>
+          <span style="display:flex;align-items:center;gap:3px;"><span style="width:8px;height:8px;background:#fbbf24;border-radius:2px;display:inline-block;"></span>商城</span>
+          <span style="display:flex;align-items:center;gap:3px;"><span style="width:8px;height:8px;background:#34d399;border-radius:2px;display:inline-block;"></span>数据</span>
+        </div>
+      </div>
+
+      <!-- Project breakdown -->
+      <div style="width:240px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+        <div style="font-size:11px;font-weight:bold;margin-bottom:8px;">项目占比</div>
+        <!-- Simulated donut chart with percentages -->
+        <div style="text-align:center;margin:8px 0;">
+          <div style="width:100px;height:100px;border-radius:50%;background:conic-gradient(#818cf8 0% 50%, #fbbf24 50% 75%, #34d399 75% 100%);display:inline-block;position:relative;">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;">24h</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:#818cf8;border-radius:2px;display:inline-block;"></span>Console</span>
+            <span style="font-weight:bold;">12h (50%)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:#fbbf24;border-radius:2px;display:inline-block;"></span>商城</span>
+            <span style="font-weight:bold;">6h (25%)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:#34d399;border-radius:2px;display:inline-block;"></span>数据</span>
+            <span style="font-weight:bold;">6h (25%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:20px;">
+  <h2>设置页</h2>
+  <p class="subtitle">数据备份/恢复、工作日配置、每日目标</p>
+
+  <div class="mockup">
+    <div class="mockup-header">设置</div>
+    <div class="mockup-body" style="background:#f8fafc;padding:16px;">
+      <div style="max-width:500px;margin:0 auto;">
+        <!-- Backup Section -->
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:bold;color:#1e293b;margin-bottom:8px;">📁 数据备份</div>
+          <div style="font-size:10px;color:#64748b;margin-bottom:8px;">所有数据存储在浏览器 IndexedDB 中，建议定期导出备份。</div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <div style="flex:1;background:#6366f1;color:#fff;text-align:center;padding:8px;border-radius:6px;font-size:11px;cursor:pointer;">
+              ⬇ 导出备份（JSON）
+            </div>
+            <div style="flex:1;border:1px solid #e2e8f0;color:#64748b;text-align:center;padding:8px;border-radius:6px;font-size:11px;cursor:pointer;">
+              ⬆ 导入恢复
+            </div>
+          </div>
+          <div style="background:#fef3c7;border-radius:4px;padding:6px;font-size:9px;color:#92400e;">
+            💡 上次备份：2026-04-15。建议每周至少备份一次，文件保存到云盘。
+          </div>
+        </div>
+
+        <!-- Work Config -->
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:bold;color:#1e293b;margin-bottom:8px;">⚙️ 工作配置</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;">工作日</span>
+              <div style="display:flex;gap:3px;">
+                <div style="width:22px;height:22px;background:#6366f1;color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">一</div>
+                <div style="width:22px;height:22px;background:#6366f1;color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">二</div>
+                <div style="width:22px;height:22px;background:#6366f1;color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">三</div>
+                <div style="width:22px;height:22px;background:#6366f1;color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">四</div>
+                <div style="width:22px;height:22px;background:#6366f1;color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">五</div>
+                <div style="width:22px;height:22px;background:#e2e8f0;color:#94a3b8;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">六</div>
+                <div style="width:22px;height:22px;background:#e2e8f0;color:#94a3b8;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">日</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;">每日工作目标</span>
+              <div style="border:1px solid #e2e8f0;border-radius:4px;padding:4px 8px;font-size:11px;">6 小时</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;">计时提醒</span>
+              <div style="background:#6366f1;width:36px;height:20px;border-radius:10px;position:relative;cursor:pointer;">
+                <div style="position:absolute;right:2px;top:2px;width:16px;height:16px;background:#fff;border-radius:50%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div style="background:#fff;border:1px solid #fecaca;border-radius:8px;padding:14px;">
+          <div style="font-size:12px;font-weight:bold;color:#ef4444;margin-bottom:6px;">🗑️ 危险操作</div>
+          <div style="display:flex;gap:8px;">
+            <div style="border:1px solid #fecaca;color:#ef4444;padding:6px 12px;border-radius:4px;font-size:10px;cursor:pointer;">
+              清空所有时间记录
+            </div>
+            <div style="border:1px solid #fecaca;color:#ef4444;padding:6px 12px;border-radius:4px;font-size:10px;cursor:pointer;">
+              删除所有数据
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

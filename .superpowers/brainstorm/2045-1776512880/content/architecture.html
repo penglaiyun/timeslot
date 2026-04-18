@@ -1,0 +1,101 @@
+<h2>系统架构</h2>
+<p class="subtitle">前后端分离，本地运行，SQLite 文件持久化</p>
+
+<div class="mockup">
+  <div class="mockup-header">架构总览</div>
+  <div class="mockup-body" style="padding:20px;background:#f8fafc;">
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:700px;margin:0 auto;">
+      <!-- Browser Layer -->
+      <div style="border:2px solid #6366f1;border-radius:8px;padding:16px;background:#eef2ff;">
+        <div style="font-size:12px;font-weight:bold;color:#4f46e5;margin-bottom:10px;">浏览器（React 前端）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>仪表盘视图</strong><br/><span style="color:#64748b;">项目卡片 + 统计</span>
+          </div>
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>时间线视图</strong><br/><span style="color:#64748b;">周排期 + 拖拽调整</span>
+          </div>
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>计时器</strong><br/><span style="color:#64748b;">开始/暂停/停止</span>
+          </div>
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>报告页</strong><br/><span style="color:#64748b;">周报/月报统计</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div style="text-align:center;color:#94a3b8;font-size:20px;">↕</div>
+
+      <!-- Backend Layer -->
+      <div style="border:2px solid #f59e0b;border-radius:8px;padding:16px;background:#fffbeb;">
+        <div style="font-size:12px;font-weight:bold;color:#b45309;margin-bottom:10px;">本地后端（Node.js + Express）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="background:#fff;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>项目 CRUD</strong><br/><span style="color:#64748b;">/api/projects</span>
+          </div>
+          <div style="background:#fff;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>时间记录</strong><br/><span style="color:#64748b;">/api/time-entries</span>
+          </div>
+          <div style="background:#fff;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>排期管理</strong><br/><span style="color:#64748b;">/api/schedules</span>
+          </div>
+          <div style="background:#fff;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>报告统计</strong><br/><span style="color:#64748b;">/api/reports</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div style="text-align:center;color:#94a3b8;font-size:20px;">↕</div>
+
+      <!-- Data Layer -->
+      <div style="border:2px solid #10b981;border-radius:8px;padding:16px;background:#ecfdf5;">
+        <div style="font-size:12px;font-weight:bold;color:#065f46;margin-bottom:10px;">数据层（SQLite 文件）</div>
+        <div style="background:#fff;border:1px solid #a7f3d0;border-radius:6px;padding:10px;font-size:11px;display:flex;align-items:center;gap:10px;">
+          <div style="font-size:24px;">🗄️</div>
+          <div>
+            <strong>time-console.db</strong><br/>
+            <span style="color:#64748b;">单个文件，存在项目目录下<br/>备份 = 复制这个文件</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:16px;">
+  <h3>数据模型</h3>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+      <div style="font-size:12px;font-weight:bold;color:#6366f1;margin-bottom:6px;">projects 项目</div>
+      <div style="font-size:11px;color:#64748b;line-height:1.8;">
+        id · name · color<br/>
+        estimated_hours（预估工时）<br/>
+        deadline（截止日期）<br/>
+        status（活跃/暂停/完成）<br/>
+        created_at
+      </div>
+    </div>
+    <div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+      <div style="font-size:12px;font-weight:bold;color:#f59e0b;margin-bottom:6px;">time_entries 时间记录</div>
+      <div style="font-size:11px;color:#64748b;line-height:1.8;">
+        id · project_id<br/>
+        start_time · end_time<br/>
+        duration（秒数）<br/>
+        note（备注）<br/>
+        manual（是否手动录入）
+      </div>
+    </div>
+    <div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+      <div style="font-size:12px;font-weight:bold;color:#10b981;margin-bottom:6px;">schedules 排期</div>
+      <div style="font-size:11px;color:#64748b;line-height:1.8;">
+        id · project_id<br/>
+        date（日期）<br/>
+        planned_hours（计划小时数）<br/>
+        is_auto_generated<br/>
+        备注
+      </div>
+    </div>
+  </div>
+</div>

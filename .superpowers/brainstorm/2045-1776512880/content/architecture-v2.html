@@ -1,0 +1,97 @@
+<h2>系统架构（修订）</h2>
+<p class="subtitle">纯前端应用，IndexedDB 持久化，导出/导入备份防丢失</p>
+
+<div class="mockup">
+  <div class="mockup-header">架构总览</div>
+  <div class="mockup-body" style="padding:20px;background:#f8fafc;">
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:700px;margin:0 auto;">
+      <!-- Single Layer -->
+      <div style="border:2px solid #6366f1;border-radius:8px;padding:16px;background:#eef2ff;">
+        <div style="font-size:12px;font-weight:bold;color:#4f46e5;margin-bottom:10px;">浏览器（React 单页应用）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>仪表盘视图</strong><br/><span style="color:#64748b;">项目卡片 + 统计</span>
+          </div>
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>时间线视图</strong><br/><span style="color:#64748b;">周排期 + 拖拽调整</span>
+          </div>
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>计时器</strong><br/><span style="color:#64748b;">开始/暂停/停止</span>
+          </div>
+          <div style="background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:8px 12px;font-size:11px;">
+            <strong>报告页</strong><br/><span style="color:#64748b;">周报/月报统计</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div style="text-align:center;color:#94a3b8;font-size:20px;">↕</div>
+
+      <!-- Data Layer -->
+      <div style="display:flex;gap:12px;">
+        <div style="flex:1;border:2px solid #10b981;border-radius:8px;padding:16px;background:#ecfdf5;">
+          <div style="font-size:12px;font-weight:bold;color:#065f46;margin-bottom:6px;">IndexedDB（主存储）</div>
+          <div style="font-size:11px;color:#64748b;line-height:1.8;">
+            项目数据 · 时间记录 · 排期<br/>
+            浏览器内置，自动持久化<br/>
+            无需安装任何服务
+          </div>
+        </div>
+        <div style="flex:1;border:2px solid #8b5cf6;border-radius:8px;padding:16px;background:#f5f3ff;">
+          <div style="font-size:12px;font-weight:bold;color:#6d28d9;margin-bottom:6px;">备份文件（安全保障）</div>
+          <div style="font-size:11px;color:#64748b;line-height:1.8;">
+            一键导出为 JSON 文件<br/>
+            一键导入恢复数据<br/>
+            <strong>建议：定期导出存到云盘</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:16px;">
+  <h3>数据模型（Dexie.js 管理 IndexedDB）</h3>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+      <div style="font-size:12px;font-weight:bold;color:#6366f1;margin-bottom:6px;">projects 项目</div>
+      <div style="font-size:11px;color:#64748b;line-height:1.8;">
+        id · name · color<br/>
+        estimated_hours（预估工时）<br/>
+        deadline（截止日期）<br/>
+        status（活跃/暂停/完成）<br/>
+        created_at
+      </div>
+    </div>
+    <div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+      <div style="font-size:12px;font-weight:bold;color:#f59e0b;margin-bottom:6px;">time_entries 时间记录</div>
+      <div style="font-size:11px;color:#64748b;line-height:1.8;">
+        id · project_id<br/>
+        start_time · end_time<br/>
+        duration（秒数）<br/>
+        note（备注）<br/>
+        manual（是否手动录入）
+      </div>
+    </div>
+    <div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;">
+      <div style="font-size:12px;font-weight:bold;color:#10b981;margin-bottom:6px;">schedules 排期</div>
+      <div style="font-size:11px;color:#64748b;line-height:1.8;">
+        id · project_id<br/>
+        date（日期）<br/>
+        planned_hours（计划小时数）<br/>
+        is_auto_generated<br/>
+        备注
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:16px;padding:12px;background:#fef3c7;border-radius:8px;border-left:4px solid #f59e0b;">
+  <div style="font-size:12px;font-weight:bold;color:#92400e;">技术栈</div>
+  <div style="font-size:11px;color:#78350f;margin-top:4px;line-height:1.8;">
+    <strong>构建：</strong>Vite + TypeScript<br/>
+    <strong>UI：</strong>React + Tailwind CSS<br/>
+    <strong>数据：</strong>Dexie.js（IndexedDB 封装库，提供类 ORM 的简洁 API）<br/>
+    <strong>图表：</strong>Recharts（报告统计图表）
+  </div>
+</div>

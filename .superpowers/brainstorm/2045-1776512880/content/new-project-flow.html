@@ -1,0 +1,221 @@
+<h2>新建项目 + 智能排期</h2>
+<p class="subtitle">输入项目信息后，系统自动从现有排期中挤出时间</p>
+
+<div class="mockup">
+  <div class="mockup-header">流程：新建项目弹窗 → 智能排期建议</div>
+  <div class="mockup-body" style="background:#f1f5f9;padding:16px;">
+    <div style="display:flex;gap:16px;justify-content:center;">
+      <!-- Step 1: New Project Form -->
+      <div style="width:340px;">
+        <div style="font-size:10px;color:#6366f1;font-weight:bold;margin-bottom:6px;">STEP 1 — 填写项目信息</div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;">
+          <div style="margin-bottom:10px;">
+            <div style="font-size:10px;color:#64748b;margin-bottom:3px;">项目名称</div>
+            <div style="border:1px solid #6366f1;border-radius:4px;padding:6px 8px;font-size:11px;background:#f5f3ff;">API 网关重构</div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="font-size:10px;color:#64748b;margin-bottom:3px;">项目颜色</div>
+            <div style="display:flex;gap:6px;">
+              <div style="width:20px;height:20px;background:#6366f1;border-radius:4px;border:2px solid #1e293b;"></div>
+              <div style="width:20px;height:20px;background:#f59e0b;border-radius:4px;"></div>
+              <div style="width:20px;height:20px;background:#10b981;border-radius:4px;"></div>
+              <div style="width:20px;height:20px;background:#ef4444;border-radius:4px;"></div>
+              <div style="width:20px;height:20px;background:#8b5cf6;border-radius:4px;"></div>
+              <div style="width:20px;height:20px;background:#ec4899;border-radius:4px;"></div>
+              <div style="width:20px;height:20px;background:#06b6d4;border-radius:4px;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <div style="flex:1;">
+              <div style="font-size:10px;color:#64748b;margin-bottom:3px;">预估工时</div>
+              <div style="border:1px solid #e2e8f0;border-radius:4px;padding:6px 8px;font-size:11px;">50 小时</div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:10px;color:#64748b;margin-bottom:3px;">截止日期</div>
+              <div style="border:1px solid #e2e8f0;border-radius:4px;padding:6px 8px;font-size:11px;">2026-05-30</div>
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="font-size:10px;color:#64748b;margin-bottom:3px;">每天最多投入</div>
+            <div style="border:1px solid #e2e8f0;border-radius:4px;padding:6px 8px;font-size:11px;">3 小时</div>
+          </div>
+          <div style="background:#6366f1;color:#fff;text-align:center;padding:6px;border-radius:4px;font-size:11px;cursor:pointer;">
+            生成排期建议 →
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div style="display:flex;align-items:center;color:#94a3b8;font-size:20px;">→</div>
+
+      <!-- Step 2: Smart Schedule Suggestion -->
+      <div style="width:420px;">
+        <div style="font-size:10px;color:#6366f1;font-weight:bold;margin-bottom:6px;">STEP 2 — 系统建议排期（可手动调整）</div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;">
+          <!-- Info banner -->
+          <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:8px;margin-bottom:10px;">
+            <div style="font-size:10px;color:#4f46e5;font-weight:bold;">💡 排期建议</div>
+            <div style="font-size:10px;color:#64748b;margin-top:3px;">
+              需 50h，截止前 42 天可用。日均需 1.2h。<br/>
+              从现有项目每天各挤 0.5h，可安排日均 1.5h，轻松完成。
+            </div>
+          </div>
+          <!-- Suggested schedule -->
+          <div style="font-size:10px;color:#64748b;margin-bottom:4px;">建议分配（按周）</div>
+          <div style="border:1px solid #e2e8f0;border-radius:6px;overflow:hidden;">
+            <table style="width:100%;border-collapse:collapse;font-size:10px;">
+              <tr style="background:#f8fafc;">
+                <th style="padding:4px 6px;text-align:left;color:#64748b;">周</th>
+                <th style="padding:4px 6px;text-align:center;color:#64748b;">新项目</th>
+                <th style="padding:4px 6px;text-align:center;color:#64748b;">其他项目</th>
+                <th style="padding:4px 6px;text-align:center;color:#64748b;">空闲</th>
+              </tr>
+              <tr style="border-top:1px solid #f1f5f9;">
+                <td style="padding:4px 6px;">4/21 - 4/27</td>
+                <td style="padding:4px 6px;text-align:center;"><span style="background:#818cf8;color:#fff;padding:1px 6px;border-radius:3px;">7.5h</span></td>
+                <td style="padding:4px 6px;text-align:center;color:#64748b;">4h/天</td>
+                <td style="padding:4px 6px;text-align:center;color:#10b981;">1h/天</td>
+              </tr>
+              <tr style="border-top:1px solid #f1f5f9;">
+                <td style="padding:4px 6px;">4/28 - 5/04</td>
+                <td style="padding:4px 6px;text-align:center;"><span style="background:#818cf8;color:#fff;padding:1px 6px;border-radius:3px;">7.5h</span></td>
+                <td style="padding:4px 6px;text-align:center;color:#64748b;">3.5h/天</td>
+                <td style="padding:4px 6px;text-align:center;color:#10b981;">1.5h/天</td>
+              </tr>
+              <tr style="border-top:1px solid #f1f5f9;">
+                <td style="padding:4px 6px;">5/05 - 5/11</td>
+                <td style="padding:4px 6px;text-align:center;"><span style="background:#818cf8;color:#fff;padding:1px 6px;border-radius:3px;">7.5h</span></td>
+                <td style="padding:4px 6px;text-align:center;color:#64748b;">3h/天</td>
+                <td style="padding:4px 6px;text-align:center;color:#10b981;">2h/天</td>
+              </tr>
+            </table>
+          </div>
+          <!-- Warning -->
+          <div style="margin-top:8px;background:#fef3c7;border:1px solid #fde68a;border-radius:6px;padding:6px;">
+            <div style="font-size:9px;color:#92400e;">⚠️ 以下项目的时间将被压缩：</div>
+            <div style="font-size:9px;color:#78350f;margin-top:2px;">
+              · Console 时间管理：2.5h → 2h/天<br/>
+              · 商城小程序：1.7h → 1.2h/天
+            </div>
+          </div>
+          <!-- Actions -->
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <div style="flex:1;background:#6366f1;color:#fff;text-align:center;padding:6px;border-radius:4px;font-size:11px;cursor:pointer;">
+              确认并应用
+            </div>
+            <div style="flex:1;border:1px solid #e2e8f0;color:#64748b;text-align:center;padding:6px;border-radius:4px;font-size:11px;cursor:pointer;">
+              手动调整
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:20px;">
+  <h2>完整时间线视图</h2>
+  <p class="subtitle">编辑模式下的周视图，可拖拽调整每天的时间分配</p>
+
+  <div class="mockup">
+    <div class="mockup-header">时间线 — 周视图（编辑模式）</div>
+    <div class="mockup-body" style="background:#fff;padding:12px;">
+      <!-- Week nav -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:10px;cursor:pointer;color:#6366f1;">← 上一周</span>
+          <span style="font-size:13px;font-weight:bold;">4月14日 - 4月20日</span>
+          <span style="font-size:10px;cursor:pointer;color:#6366f1;">下一周 →</span>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <div style="background:#6366f1;color:#fff;padding:3px 8px;border-radius:4px;font-size:9px;">周</div>
+          <div style="color:#64748b;padding:3px 8px;border-radius:4px;font-size:9px;border:1px solid #e2e8f0;">月</div>
+        </div>
+      </div>
+
+      <!-- Full timeline grid -->
+      <div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;">
+        <table style="width:100%;border-collapse:collapse;font-size:10px;">
+          <tr style="background:#f8fafc;">
+            <th style="padding:6px;width:100px;text-align:left;color:#64748b;">项目</th>
+            <th style="padding:6px;text-align:center;color:#64748b;">周一 4/14</th>
+            <th style="padding:6px;text-align:center;color:#64748b;">周二 4/15</th>
+            <th style="padding:6px;text-align:center;color:#64748b;">周三 4/16</th>
+            <th style="padding:6px;text-align:center;color:#4f46e5;font-weight:bold;background:#eef2ff;">周四 4/17</th>
+            <th style="padding:6px;text-align:center;color:#64748b;">周五 4/18</th>
+            <th style="padding:6px;text-align:center;color:#94a3b8;">周六</th>
+            <th style="padding:6px;text-align:center;color:#94a3b8;">周日</th>
+            <th style="padding:6px;text-align:center;color:#64748b;width:50px;">周计</th>
+          </tr>
+          <!-- Project rows - editable cells -->
+          <tr style="border-top:1px solid #f1f5f9;">
+            <td style="padding:6px;">
+              <div style="display:flex;align-items:center;gap:4px;">
+                <div style="width:8px;height:8px;background:#6366f1;border-radius:2px;"></div>
+                Console
+              </div>
+            </td>
+            <td style="padding:4px;text-align:center;"><div style="background:#818cf8;color:#fff;padding:4px;border-radius:4px;cursor:pointer;">2h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="background:#818cf8;color:#fff;padding:4px;border-radius:4px;cursor:pointer;">3h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="background:#818cf8;color:#fff;padding:4px;border-radius:4px;cursor:pointer;">2h</div></td>
+            <td style="padding:4px;text-align:center;background:#f5f3ff;"><div style="background:#c7d2fe;color:#6366f1;padding:4px;border-radius:4px;cursor:pointer;border:1px dashed #6366f1;">2h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="background:#c7d2fe;color:#6366f1;padding:4px;border-radius:4px;cursor:pointer;border:1px dashed #818cf8;">3h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;font-weight:bold;color:#6366f1;">12h</td>
+          </tr>
+          <tr style="border-top:1px solid #f1f5f9;">
+            <td style="padding:6px;">
+              <div style="display:flex;align-items:center;gap:4px;">
+                <div style="width:8px;height:8px;background:#f59e0b;border-radius:2px;"></div>
+                商城
+              </div>
+            </td>
+            <td style="padding:4px;text-align:center;"><div style="background:#fbbf24;color:#fff;padding:4px;border-radius:4px;cursor:pointer;">1h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;"><div style="background:#fbbf24;color:#fff;padding:4px;border-radius:4px;cursor:pointer;">2h</div></td>
+            <td style="padding:4px;text-align:center;background:#f5f3ff;"><div style="background:#fde68a;color:#92400e;padding:4px;border-radius:4px;cursor:pointer;border:1px dashed #f59e0b;">1h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;"><div style="background:#fde68a;color:#92400e;padding:4px;border-radius:4px;cursor:pointer;border:1px dashed #f59e0b;">2h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;font-weight:bold;color:#f59e0b;">6h</td>
+          </tr>
+          <tr style="border-top:1px solid #f1f5f9;">
+            <td style="padding:6px;">
+              <div style="display:flex;align-items:center;gap:4px;">
+                <div style="width:8px;height:8px;background:#10b981;border-radius:2px;"></div>
+                数据
+              </div>
+            </td>
+            <td style="padding:4px;text-align:center;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;"><div style="background:#34d399;color:#fff;padding:4px;border-radius:4px;cursor:pointer;">2h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="background:#34d399;color:#fff;padding:4px;border-radius:4px;cursor:pointer;">2h</div></td>
+            <td style="padding:4px;text-align:center;background:#f5f3ff;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;"><div style="background:#6ee7b7;color:#065f46;padding:4px;border-radius:4px;cursor:pointer;border:1px dashed #10b981;">2h</div></td>
+            <td style="padding:4px;text-align:center;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;"><div style="border:1px dashed #e2e8f0;padding:4px;border-radius:4px;color:#94a3b8;cursor:pointer;">—</div></td>
+            <td style="padding:4px;text-align:center;font-weight:bold;color:#10b981;">6h</td>
+          </tr>
+          <!-- Total row -->
+          <tr style="border-top:2px solid #e2e8f0;background:#f8fafc;">
+            <td style="padding:6px;font-weight:bold;color:#64748b;">每日合计</td>
+            <td style="padding:4px;text-align:center;color:#1e293b;font-weight:bold;">3h</td>
+            <td style="padding:4px;text-align:center;color:#1e293b;font-weight:bold;">5h</td>
+            <td style="padding:4px;text-align:center;color:#1e293b;font-weight:bold;">6h</td>
+            <td style="padding:4px;text-align:center;color:#4f46e5;font-weight:bold;background:#eef2ff;">3h</td>
+            <td style="padding:4px;text-align:center;color:#1e293b;font-weight:bold;">5h</td>
+            <td style="padding:4px;text-align:center;color:#94a3b8;">2h</td>
+            <td style="padding:4px;text-align:center;color:#94a3b8;">—</td>
+            <td style="padding:4px;text-align:center;color:#1e293b;font-weight:bold;">24h</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="margin-top:6px;font-size:9px;color:#94a3b8;display:flex;gap:12px;">
+        <span>实色块 = 已记录的实际时间</span>
+        <span>虚线块 = 计划时间（点击编辑）</span>
+        <span>— = 无安排</span>
+      </div>
+    </div>
+  </div>
+</div>

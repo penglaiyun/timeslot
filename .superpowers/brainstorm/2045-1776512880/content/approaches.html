@@ -1,0 +1,228 @@
+<h2>时间管理控制台 — 设计方向</h2>
+<p class="subtitle">选择最符合你工作习惯的整体布局方向</p>
+
+<div class="cards">
+  <div class="card" data-choice="dashboard" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f8f9fa;padding:16px;min-height:220px;">
+      <div style="display:flex;gap:8px;height:100%;">
+        <!-- Sidebar -->
+        <div style="width:60px;background:#e2e8f0;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center;">
+          <div style="width:32px;height:32px;background:#6366f1;border-radius:8px;"></div>
+          <div style="width:32px;height:4px;background:#cbd5e1;border-radius:2px;"></div>
+          <div style="width:32px;height:4px;background:#cbd5e1;border-radius:2px;"></div>
+          <div style="width:32px;height:4px;background:#cbd5e1;border-radius:2px;"></div>
+        </div>
+        <!-- Main area -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+          <!-- Top stats -->
+          <div style="display:flex;gap:8px;">
+            <div style="flex:1;background:#dbeafe;border-radius:6px;padding:10px;">
+              <div style="font-size:10px;color:#64748b;">今日已工作</div>
+              <div style="font-size:18px;font-weight:bold;color:#1e40af;">6.5h</div>
+            </div>
+            <div style="flex:1;background:#dcfce7;border-radius:6px;padding:10px;">
+              <div style="font-size:10px;color:#64748b;">活跃项目</div>
+              <div style="font-size:18px;font-weight:bold;color:#166534;">5</div>
+            </div>
+            <div style="flex:1;background:#fef3c7;border-radius:6px;padding:10px;">
+              <div style="font-size:10px;color:#64748b;">即将截止</div>
+              <div style="font-size:18px;font-weight:bold;color:#92400e;">2</div>
+            </div>
+          </div>
+          <!-- Project cards -->
+          <div style="flex:1;display:flex;gap:8px;">
+            <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:8px;">
+              <div style="font-size:10px;font-weight:bold;">项目 A</div>
+              <div style="margin-top:4px;height:4px;background:#e2e8f0;border-radius:2px;">
+                <div style="width:65%;height:100%;background:#6366f1;border-radius:2px;"></div>
+              </div>
+              <div style="font-size:9px;color:#94a3b8;margin-top:2px;">65% · 还需 14h</div>
+            </div>
+            <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:8px;">
+              <div style="font-size:10px;font-weight:bold;">项目 B</div>
+              <div style="margin-top:4px;height:4px;background:#e2e8f0;border-radius:2px;">
+                <div style="width:30%;height:100%;background:#f59e0b;border-radius:2px;"></div>
+              </div>
+              <div style="font-size:9px;color:#94a3b8;margin-top:2px;">30% · 还需 28h</div>
+            </div>
+          </div>
+          <!-- Active timer -->
+          <div style="background:#6366f1;border-radius:6px;padding:8px;color:#fff;display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:10px;">正在计时: 项目 A</div>
+            <div style="font-size:16px;font-weight:bold;">01:23:45</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 仪表盘中心</h3>
+      <p>一眼看到所有项目的状态和进度。侧边栏导航，主区域展示项目卡片、统计数据和当前计时器。适合快速总览全局。</p>
+      <div class="pros-cons" style="margin-top:8px;">
+        <div class="pros"><h4>优势</h4><ul><li>全局视图清晰</li><li>快速切换项目计时</li><li>信息密度高</li></ul></div>
+        <div class="cons"><h4>不足</h4><ul><li>时间分配不够直观</li><li>排期需要额外视图</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="timeline" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f8f9fa;padding:16px;min-height:220px;">
+      <div style="display:flex;flex-direction:column;height:100%;gap:8px;">
+        <!-- Week header -->
+        <div style="display:flex;gap:0;background:#e2e8f0;border-radius:6px;overflow:hidden;">
+          <div style="flex:1;padding:6px;text-align:center;font-size:9px;background:#6366f1;color:#fff;">周一<br/>4/14</div>
+          <div style="flex:1;padding:6px;text-align:center;font-size:9px;background:#6366f1;color:#fff;">周二<br/>4/15</div>
+          <div style="flex:1;padding:6px;text-align:center;font-size:9px;background:#6366f1;color:#fff;">周三<br/>4/16</div>
+          <div style="flex:1;padding:6px;text-align:center;font-size:9px;">周四<br/>4/17</div>
+          <div style="flex:1;padding:6px;text-align:center;font-size:9px;">周五<br/>4/18</div>
+          <div style="flex:1;padding:6px;text-align:center;font-size:9px;">周六<br/>4/19</div>
+          <div style="flex:1;padding:6px;text-align:center;font-size:9px;">周日<br/>4/20</div>
+        </div>
+        <!-- Project rows with time blocks -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;gap:0;flex:1;align-items:stretch;">
+            <div style="width:50px;font-size:9px;display:flex;align-items:center;padding-right:4px;justify-content:flex-end;">项目 A</div>
+            <div style="flex:1;display:flex;gap:1px;">
+              <div style="flex:1;background:#818cf8;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;background:#818cf8;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">3h</div>
+              <div style="flex:1;background:#818cf8;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;background:#c7d2fe;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#6366f1;">2h</div>
+              <div style="flex:1;background:#c7d2fe;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#6366f1;">3h</div>
+              <div style="flex:1;border-radius:3px;"></div>
+              <div style="flex:1;border-radius:3px;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:0;flex:1;align-items:stretch;">
+            <div style="width:50px;font-size:9px;display:flex;align-items:center;padding-right:4px;justify-content:flex-end;">项目 B</div>
+            <div style="flex:1;display:flex;gap:1px;">
+              <div style="flex:1;background:#fbbf24;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">1h</div>
+              <div style="flex:1;"></div>
+              <div style="flex:1;background:#fbbf24;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;background:#fde68a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#92400e;">1h</div>
+              <div style="flex:1;"></div>
+              <div style="flex:1;background:#fde68a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#92400e;">2h</div>
+              <div style="flex:1;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:0;flex:1;align-items:stretch;">
+            <div style="width:50px;font-size:9px;display:flex;align-items:center;padding-right:4px;justify-content:flex-end;">项目 C</div>
+            <div style="flex:1;display:flex;gap:1px;">
+              <div style="flex:1;"></div>
+              <div style="flex:1;background:#34d399;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;background:#34d399;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;"></div>
+              <div style="flex:1;background:#6ee7b7;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#065f46;">2h</div>
+              <div style="flex:1;"></div>
+              <div style="flex:1;"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Legend -->
+        <div style="display:flex;gap:12px;justify-content:center;font-size:9px;color:#64748b;">
+          <span style="display:flex;align-items:center;gap:3px;"><span style="width:8px;height:8px;background:#818cf8;border-radius:2px;display:inline-block;"></span>已完成</span>
+          <span style="display:flex;align-items:center;gap:3px;"><span style="width:8px;height:8px;background:#c7d2fe;border-radius:2px;display:inline-block;"></span>计划中</span>
+          <span style="display:flex;align-items:center;gap:3px;"><span style="width:8px;height:8px;background:#ef4444;border-radius:2px;display:inline-block;"></span>超时</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 时间线中心</h3>
+      <p>以周/日时间线为核心视图。每个项目是一行，色块表示每天的时间分配。拖拽调整排期，一目了然看到时间如何分配。</p>
+      <div class="pros-cons" style="margin-top:8px;">
+        <div class="pros"><h4>优势</h4><ul><li>时间分配最直观</li><li>新增项目时易于挤时间</li><li>甘特图式的全局规划</li></ul></div>
+        <div class="cons"><h4>不足</h4><ul><li>项目多时行数多</li><li>计时功能不够突出</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="hybrid" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f8f9fa;padding:16px;min-height:220px;">
+      <div style="display:flex;height:100%;gap:8px;">
+        <!-- Left: Dashboard -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">项目总览</div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:8px;">
+            <div style="font-size:10px;font-weight:bold;">项目 A</div>
+            <div style="display:flex;justify-content:space-between;margin-top:3px;">
+              <span style="font-size:8px;color:#64748b;">65%</span>
+              <span style="font-size:8px;color:#ef4444;">截止 4/25</span>
+            </div>
+            <div style="margin-top:2px;height:3px;background:#e2e8f0;border-radius:2px;">
+              <div style="width:65%;height:100%;background:#6366f1;border-radius:2px;"></div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:8px;">
+            <div style="font-size:10px;font-weight:bold;">项目 B</div>
+            <div style="display:flex;justify-content:space-between;margin-top:3px;">
+              <span style="font-size:8px;color:#64748b;">30%</span>
+              <span style="font-size:8px;color:#f59e0b;">截止 5/10</span>
+            </div>
+            <div style="margin-top:2px;height:3px;background:#e2e8f0;border-radius:2px;">
+              <div style="width:30%;height:100%;background:#f59e0b;border-radius:2px;"></div>
+            </div>
+          </div>
+          <div style="background:#6366f1;border-radius:6px;padding:6px 8px;color:#fff;display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:9px;">▶ 项目 A</div>
+            <div style="font-size:12px;font-weight:bold;">01:23</div>
+          </div>
+        </div>
+        <!-- Right: Timeline -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">本周排期</div>
+          <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:3px;">
+            <div style="display:flex;gap:1px;">
+              <div style="flex:1;font-size:7px;text-align:center;color:#94a3b8;">一</div>
+              <div style="flex:1;font-size:7px;text-align:center;color:#94a3b8;">二</div>
+              <div style="flex:1;font-size:7px;text-align:center;color:#94a3b8;">三</div>
+              <div style="flex:1;font-size:7px;text-align:center;color:#94a3b8;">四</div>
+              <div style="flex:1;font-size:7px;text-align:center;color:#94a3b8;">五</div>
+            </div>
+            <div style="display:flex;gap:1px;">
+              <div style="flex:1;background:#818cf8;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;background:#818cf8;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;background:#818cf8;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;background:#c7d2fe;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;background:#c7d2fe;border-radius:2px;height:12px;"></div>
+            </div>
+            <div style="display:flex;gap:1px;">
+              <div style="flex:1;background:#fbbf24;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;height:12px;"></div>
+              <div style="flex:1;background:#fbbf24;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;height:12px;"></div>
+              <div style="flex:1;background:#fde68a;border-radius:2px;height:12px;"></div>
+            </div>
+            <div style="display:flex;gap:1px;">
+              <div style="flex:1;height:12px;"></div>
+              <div style="flex:1;background:#34d399;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;background:#34d399;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;background:#6ee7b7;border-radius:2px;height:12px;"></div>
+              <div style="flex:1;height:12px;"></div>
+            </div>
+          </div>
+          <!-- Today detail -->
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:6px;">
+            <div style="font-size:8px;color:#94a3b8;">今日计划</div>
+            <div style="margin-top:3px;font-size:9px;">
+              <div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid #f1f5f9;">
+                <span>🔵 项目 A</span><span>2h</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid #f1f5f9;">
+                <span>🟡 项目 B</span><span>1h</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:2px 0;">
+                <span>🟢 项目 C</span><span>1h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 混合布局（推荐）</h3>
+      <p>左半部分是项目总览+计时器，右半部分是迷你时间线+今日详情。兼顾全局视图和时间分配直观性。</p>
+      <div class="pros-cons" style="margin-top:8px;">
+        <div class="pros"><h4>优势</h4><ul><li>两种视图优势兼得</li><li>计时和排期并重</li><li>信息密度适中</li></ul></div>
+        <div class="cons"><h4>不足</h4><ul><li>单屏信息量较大</li><li>小屏幕需折叠</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,236 @@
+<h2>主界面设计 — 仪表盘</h2>
+<p class="subtitle">混合布局：左侧项目总览 + 右侧时间线和今日详情</p>
+
+<div class="mockup">
+  <div class="mockup-header">主仪表盘 — 1366px 宽度模拟</div>
+  <div class="mockup-body" style="background:#f1f5f9;padding:0;">
+    <!-- Top Nav -->
+    <div style="background:#1e293b;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="color:#fff;font-size:13px;font-weight:bold;">⏱ TimeConsole</div>
+        <div style="display:flex;gap:2px;">
+          <div style="background:#6366f1;color:#fff;padding:4px 10px;border-radius:4px;font-size:10px;">仪表盘</div>
+          <div style="color:#94a3b8;padding:4px 10px;border-radius:4px;font-size:10px;">时间线</div>
+          <div style="color:#94a3b8;padding:4px 10px;border-radius:4px;font-size:10px;">报告</div>
+          <div style="color:#94a3b8;padding:4px 10px;border-radius:4px;font-size:10px;">设置</div>
+        </div>
+      </div>
+      <div style="color:#94a3b8;font-size:10px;">2026年4月18日 周六</div>
+    </div>
+
+    <!-- Active Timer Bar -->
+    <div style="background:#6366f1;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pulse 1.5s infinite;"></div>
+        <span style="color:#fff;font-size:12px;font-weight:500;">正在计时：Console 时间管理</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="color:#e0e7ff;font-size:20px;font-weight:bold;font-family:monospace;">01:23:45</span>
+        <div style="display:flex;gap:4px;">
+          <div style="background:#4ade80;color:#166534;padding:3px 8px;border-radius:4px;font-size:10px;cursor:pointer;">⏸ 暂停</div>
+          <div style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:4px;font-size:10px;cursor:pointer;">⏹ 停止</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div style="display:flex;gap:0;min-height:400px;">
+      <!-- Left Panel: Projects -->
+      <div style="flex:1;border-right:1px solid #e2e8f0;padding:12px;background:#fff;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:12px;font-weight:bold;color:#1e293b;">项目总览</span>
+          <span style="background:#6366f1;color:#fff;padding:2px 8px;border-radius:4px;font-size:10px;cursor:pointer;">+ 新项目</span>
+        </div>
+
+        <!-- Project Card 1 - Active/Tracking -->
+        <div style="border:2px solid #6366f1;border-radius:8px;padding:10px;margin-bottom:8px;background:#f5f3ff;">
+          <div style="display:flex;justify-content:space-between;align-items:start;">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div style="width:10px;height:10px;background:#6366f1;border-radius:3px;"></div>
+                <span style="font-size:12px;font-weight:bold;">Console 时间管理</span>
+                <span style="background:#dcfce7;color:#166534;font-size:8px;padding:1px 5px;border-radius:3px;">计时中</span>
+              </div>
+              <div style="font-size:10px;color:#64748b;margin-top:4px;margin-left:16px;">
+                预估 40h · 已用 26h · 剩余 14h · 截止 <span style="color:#ef4444;">4/25</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:6px;height:4px;background:#e2e8f0;border-radius:2px;">
+            <div style="width:65%;height:100%;background:#6366f1;border-radius:2px;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;">
+            <span style="font-size:9px;color:#64748b;">65%</span>
+            <span style="font-size:9px;color:#ef4444;">还需 14h，日均 2h 可完成</span>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:10px;height:10px;background:#f59e0b;border-radius:3px;"></div>
+            <span style="font-size:12px;font-weight:bold;">商城小程序</span>
+          </div>
+          <div style="font-size:10px;color:#64748b;margin-top:4px;margin-left:16px;">
+            预估 80h · 已用 24h · 剩余 56h · 截止 5/10
+          </div>
+          <div style="margin-top:6px;height:4px;background:#e2e8f0;border-radius:2px;">
+            <div style="width:30%;height:100%;background:#f59e0b;border-radius:2px;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;">
+            <span style="font-size:9px;color:#64748b;">30%</span>
+            <span style="font-size:9px;color:#64748b;">日均 1.7h 可完成</span>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:10px;height:10px;background:#10b981;border-radius:3px;"></div>
+            <span style="font-size:12px;font-weight:bold;">数据分析工具</span>
+          </div>
+          <div style="font-size:10px;color:#64748b;margin-top:4px;margin-left:16px;">
+            预估 60h · 已用 12h · 剩余 48h · 截止 5/20
+          </div>
+          <div style="margin-top:6px;height:4px;background:#e2e8f0;border-radius:2px;">
+            <div style="width:20%;height:100%;background:#10b981;border-radius:2px;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;">
+            <span style="font-size:9px;color:#64748b;">20%</span>
+            <span style="font-size:9px;color:#64748b;">日均 1.3h 可完成</span>
+          </div>
+        </div>
+
+        <!-- Project Card 4 - Paused -->
+        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;opacity:0.5;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:10px;height:10px;background:#94a3b8;border-radius:3px;"></div>
+            <span style="font-size:12px;font-weight:bold;">旧系统迁移</span>
+            <span style="background:#f1f5f9;color:#64748b;font-size:8px;padding:1px 5px;border-radius:3px;">已暂停</span>
+          </div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:4px;margin-left:16px;">
+            预估 30h · 已用 18h · 剩余 12h
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div style="flex:1;padding:12px;background:#fafbfc;">
+        <!-- Weekly Timeline -->
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:bold;color:#1e293b;">本周排期</span>
+            <span style="font-size:10px;color:#6366f1;cursor:pointer;">编辑排期 →</span>
+          </div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px;">
+            <!-- Day headers -->
+            <div style="display:flex;gap:2px;margin-bottom:4px;">
+              <div style="width:50px;"></div>
+              <div style="flex:1;text-align:center;font-size:9px;color:#64748b;">周一<br/>4/14</div>
+              <div style="flex:1;text-align:center;font-size:9px;color:#64748b;">周二<br/>4/15</div>
+              <div style="flex:1;text-align:center;font-size:9px;color:#64748b;">周三<br/>4/16</div>
+              <div style="flex:1;text-align:center;font-size:9px;font-weight:bold;background:#eef2ff;border-radius:3px;padding:1px;">周四<br/>4/17</div>
+              <div style="flex:1;text-align:center;font-size:9px;color:#64748b;">周五<br/>4/18</div>
+              <div style="flex:1;text-align:center;font-size:9px;color:#94a3b8;">周六</div>
+              <div style="flex:1;text-align:center;font-size:9px;color:#94a3b8;">周日</div>
+            </div>
+            <!-- Project A row -->
+            <div style="display:flex;gap:2px;margin-bottom:3px;align-items:center;">
+              <div style="width:50px;font-size:9px;display:flex;align-items:center;gap:3px;"><span style="display:inline-block;width:6px;height:6px;background:#6366f1;border-radius:2px;"></span>Console</div>
+              <div style="flex:1;background:#818cf8;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;background:#818cf8;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">3h</div>
+              <div style="flex:1;background:#818cf8;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;background:#c7d2fe;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#6366f1;">2h</div>
+              <div style="flex:1;background:#c7d2fe;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#6366f1;">3h</div>
+              <div style="flex:1;border:1px dashed #e2e8f0;border-radius:2px;height:16px;"></div>
+              <div style="flex:1;border:1px dashed #e2e8f0;border-radius:2px;height:16px;"></div>
+            </div>
+            <!-- Project B row -->
+            <div style="display:flex;gap:2px;margin-bottom:3px;align-items:center;">
+              <div style="width:50px;font-size:9px;display:flex;align-items:center;gap:3px;"><span style="display:inline-block;width:6px;height:6px;background:#f59e0b;border-radius:2px;"></span>商城</div>
+              <div style="flex:1;background:#fbbf24;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">1h</div>
+              <div style="flex:1;height:16px;"></div>
+              <div style="flex:1;background:#fbbf24;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;background:#fde68a;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#92400e;">1h</div>
+              <div style="flex:1;height:16px;"></div>
+              <div style="flex:1;background:#fde68a;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#92400e;">2h</div>
+              <div style="flex:1;height:16px;"></div>
+            </div>
+            <!-- Project C row -->
+            <div style="display:flex;gap:2px;margin-bottom:3px;align-items:center;">
+              <div style="width:50px;font-size:9px;display:flex;align-items:center;gap:3px;"><span style="display:inline-block;width:6px;height:6px;background:#10b981;border-radius:2px;"></span>数据</div>
+              <div style="flex:1;height:16px;"></div>
+              <div style="flex:1;background:#34d399;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;background:#34d399;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">2h</div>
+              <div style="flex:1;height:16px;"></div>
+              <div style="flex:1;background:#6ee7b7;border-radius:2px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#065f46;">2h</div>
+              <div style="flex:1;height:16px;"></div>
+              <div style="flex:1;height:16px;"></div>
+            </div>
+            <!-- Total row -->
+            <div style="display:flex;gap:2px;align-items:center;border-top:1px solid #e2e8f0;padding-top:3px;">
+              <div style="width:50px;font-size:8px;color:#94a3b8;">合计</div>
+              <div style="flex:1;text-align:center;font-size:8px;color:#64748b;">3h</div>
+              <div style="flex:1;text-align:center;font-size:8px;color:#64748b;">5h</div>
+              <div style="flex:1;text-align:center;font-size:8px;color:#64748b;">6h</div>
+              <div style="flex:1;text-align:center;font-size:8px;color:#6366f1;font-weight:bold;">3h</div>
+              <div style="flex:1;text-align:center;font-size:8px;color:#64748b;">5h</div>
+              <div style="flex:1;text-align:center;font-size:8px;color:#94a3b8;">2h</div>
+              <div style="flex:1;text-align:center;font-size:8px;color:#94a3b8;">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Detail -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:bold;color:#1e293b;">今日详情</span>
+            <span style="font-size:10px;color:#6366f1;cursor:pointer;">+ 手动记录</span>
+          </div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;">
+            <!-- Time entry items -->
+            <div style="display:flex;align-items:center;padding:8px 10px;border-bottom:1px solid #f1f5f9;">
+              <div style="width:10px;height:10px;background:#6366f1;border-radius:3px;margin-right:8px;"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:500;">Console 时间管理</div>
+                <div style="font-size:9px;color:#94a3b8;">09:00 - 11:00 · 2h</div>
+              </div>
+              <div style="font-size:11px;font-weight:bold;color:#6366f1;">2h</div>
+            </div>
+            <div style="display:flex;align-items:center;padding:8px 10px;border-bottom:1px solid #f1f5f9;background:#eef2ff;">
+              <div style="width:10px;height:10px;background:#6366f1;border-radius:3px;margin-right:8px;"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:500;">Console 时间管理 <span style="font-size:8px;color:#6366f1;">▶ 计时中</span></div>
+                <div style="font-size:9px;color:#94a3b8;">14:00 - 进行中</div>
+              </div>
+              <div style="font-size:11px;font-weight:bold;color:#6366f1;">1h 23m</div>
+            </div>
+            <div style="display:flex;align-items:center;padding:8px 10px;">
+              <div style="width:10px;height:10px;background:#f59e0b;border-radius:3px;margin-right:8px;"></div>
+              <div style="flex:1;">
+                <div style="font-size:11px;font-weight:500;">商城小程序</div>
+                <div style="font-size:9px;color:#94a3b8;">11:00 - 12:00 · 1h</div>
+              </div>
+              <div style="font-size:11px;font-weight:bold;color:#f59e0b;">1h</div>
+            </div>
+          </div>
+          <!-- Today summary -->
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <div style="flex:1;background:#dbeafe;border-radius:6px;padding:8px;text-align:center;">
+              <div style="font-size:9px;color:#64748b;">今日已工作</div>
+              <div style="font-size:16px;font-weight:bold;color:#1e40af;">4h 23m</div>
+            </div>
+            <div style="flex:1;background:#dcfce7;border-radius:6px;padding:8px;text-align:center;">
+              <div style="font-size:9px;color:#64748b;">今日计划</div>
+              <div style="font-size:16px;font-weight:bold;color:#166534;">5h</div>
+            </div>
+            <div style="flex:1;background:#fef3c7;border-radius:6px;padding:8px;text-align:center;">
+              <div style="font-size:9px;color:#64748b;">剩余</div>
+              <div style="font-size:16px;font-weight:bold;color:#92400e;">37m</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
