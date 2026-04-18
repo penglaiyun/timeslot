@@ -2,11 +2,9 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { TimerBar } from './components/layout/TimerBar';
 import { Dashboard } from './components/dashboard/Dashboard';
+import { Timeline } from './components/timeline/Timeline';
 
 // Placeholder pages - will be implemented in later tasks
-function TimelinePlaceholder() {
-  return <div className="p-6 text-center text-gray-500">Timeline (coming soon)</div>;
-}
 function ReportsPlaceholder() {
   return <div className="p-6 text-center text-gray-500">Reports (coming soon)</div>;
 }
@@ -23,7 +21,7 @@ export default function App() {
         <main>
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/timeline" element={<TimelinePlaceholder />} />
+            <Route path="/timeline" element={<Timeline />} />
             <Route path="/reports" element={<ReportsPlaceholder />} />
             <Route path="/settings" element={<SettingsPlaceholder />} />
             <Route path="*" element={<Navigate to="/" replace />} />
