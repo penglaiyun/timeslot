@@ -18,11 +18,18 @@ export function Dashboard() {
   const [dragOverId, setDragOverId] = useState<string | null>(null);
   const [dragOverPos, setDragOverPos] = useState<'before' | 'after'>('before');
 
-  // Combined ordered list: active first, then paused
-  const orderedProjects = useMemo(
-    () => [...activeProjects, ...pausedProjects],
-    [activeProjects, pausedProjects],
-  );
+  // Combined ordered list: active first, then paused; timer project pinned to top
+  const orderedProjects = useMemo(() => {
+    const combined = [...activeProjects, ...pausedProjects];
+    if (activeProjectId) {
+      const idx = combined.findIndex(p => p.id === activeProjectId);
+      if (idx > 0) {
+        const [pinned] = combined.splice(idx, 1);
+        combined.unshift(pinned);
+      }
+    }
+    return combined;
+  }, [activeProjects, pausedProjects, activeProjectId]);
 
   // Calculate used hours per project from all time entries
   const projectUsedHours = useMemo(() => {
