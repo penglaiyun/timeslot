@@ -1,11 +1,12 @@
 import Dexie, { type Table } from 'dexie';
-import type { Project, TimeEntry, Schedule, Settings } from '../types';
+import type { Project, TimeEntry, Schedule, Settings, TimeSlot } from '../types';
 
 export class TimeConsoleDB extends Dexie {
   projects!: Table<Project, string>;
   timeEntries!: Table<TimeEntry, string>;
   schedules!: Table<Schedule, string>;
   settings!: Table<Settings, string>;
+  timeSlots!: Table<TimeSlot, string>;
 
   constructor() {
     super('timeslot');
@@ -14,6 +15,9 @@ export class TimeConsoleDB extends Dexie {
       timeEntries: 'id, projectId, startTime, endTime',
       schedules: 'id, projectId, date, [projectId+date]',
       settings: 'id',
+    });
+    this.version(2).stores({
+      timeSlots: 'id, projectId, date, [projectId+date], [date+startHour]',
     });
   }
 }
@@ -59,6 +63,7 @@ export async function seedDemoData(): Promise<void> {
       color: '#3B82F6',
       estimatedHours: 120,
       deadline: isoDate(30),
+      maxDailyHours: 3,
       status: 'active',
       createdAt: isoDateTime(-14, 9, 0),
     },
@@ -68,6 +73,7 @@ export async function seedDemoData(): Promise<void> {
       color: '#8B5CF6',
       estimatedHours: 200,
       deadline: isoDate(45),
+      maxDailyHours: 3,
       status: 'active',
       createdAt: isoDateTime(-10, 10, 0),
     },
@@ -77,6 +83,7 @@ export async function seedDemoData(): Promise<void> {
       color: '#10B981',
       estimatedHours: 80,
       deadline: isoDate(20),
+      maxDailyHours: 3,
       status: 'active',
       createdAt: isoDateTime(-7, 8, 0),
     },
@@ -86,6 +93,7 @@ export async function seedDemoData(): Promise<void> {
       color: '#F59E0B',
       estimatedHours: 60,
       deadline: isoDate(-3),
+      maxDailyHours: 3,
       status: 'paused',
       createdAt: isoDateTime(-21, 11, 0),
     },
@@ -165,7 +173,7 @@ export async function seedDemoData(): Promise<void> {
     lastBackupAt: null,
   };
 
-  await db.transaction('rw', [db.projects, db.timeEntries, db.schedules, db.settings], async () => {
+  await db.transaction('rw', [db.projects, db.timeEntries, db.schedules, db.settings, db.timeSlots], async () => {
     await db.projects.bulkAdd(projects);
     await db.timeEntries.bulkAdd(timeEntries);
     await db.schedules.bulkAdd(schedules);

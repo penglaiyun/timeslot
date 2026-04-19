@@ -4,8 +4,9 @@ export interface Project {
   id: string;
   name: string;
   color: string;
-  estimatedHours: number;
-  deadline: string; // ISO date string
+  estimatedHours?: number; // 0 or undefined = not specified
+  deadline?: string; // ISO date string, undefined = no deadline
+  maxDailyHours?: number; // max hours to allocate per day, default 3
   status: ProjectStatus;
   createdAt: string; // ISO datetime string
 }
@@ -36,4 +37,13 @@ export interface Settings {
   dailyGoalHours: number;
   timerReminder: boolean;
   lastBackupAt: string | null;
+}
+
+export interface TimeSlot {
+  id: string;
+  projectId: string;
+  date: string;       // YYYY-MM-DD
+  startHour: number;  // 0-23
+  endHour: number;    // 1-24 (exclusive upper bound)
+  createdAt: string;
 }

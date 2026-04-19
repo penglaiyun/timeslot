@@ -48,10 +48,8 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
   const [suggestion, setSuggestion] = useState<ScheduleSuggestion | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // Pre-generated project ID so we can reference it when creating schedules
   const projectIdRef = useRef<string>(crypto.randomUUID());
 
-  // Reset state when modal opens
   useEffect(() => {
     if (open) {
       setStep(1);
@@ -62,13 +60,10 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
     }
   }, [open]);
 
-  // Close on Escape key
   useEffect(() => {
     if (!open) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
+      if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
@@ -81,34 +76,114 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
     [],
   );
 
+  const hasEstimate = formData.estimatedHours !== '' && Number(formData.estimatedHours) > 0;
+  const hasDeadline = formData.deadline !== '';
+
+  // Determine the project mode from which fields are filled
+  const mode: 'schedule' | 'estimate-only' | 'deadline-only' | 'longterm' =
+    hasEstimate && hasDeadline ? 'schedule'
+    : hasEstimate ? 'estimate-only'
+    : hasDeadline ? 'deadline-only'
+    : 'longterm';
+
   const isFormValid =
     formData.name.trim() !== '' &&
-    formData.estimatedHours !== '' &&
-    Number(formData.estimatedHours) > 0 &&
-    formData.deadline !== '' &&
     Number(formData.maxDailyHours) > 0;
 
-  const handleGenerateSchedule = () => {
+  // Descriptive hint for current mode
+  const modeHint: string =
+    mode === 'schedule' ? '将根据预估工时和截止日期智能排期'
+    : mode === 'estimate-only' ? `按每天 ${formData.maxDailyHours}h 自动计算完成日期`
+    : mode === 'deadline-only' ? `每天投入 ${formData.maxDailyHours}h 直到截止`
+    : `长期项目，每天投入 ${formData.maxDailyHours}h`;
+
+  const handleSubmit = () => {
     if (!isFormValid) return;
 
-    const result = calculateSchedule({
-      estimatedHours: Number(formData.estimatedHours),
-      deadline: formData.deadline,
-      maxDailyHours: Number(formData.maxDailyHours),
-      workDays: settings.workDays,
-      dailyGoalHours: settings.dailyGoalHours,
-      existingSchedules: schedules,
-      activeProjects: activeProjects.map((p) => ({
-        id: p.id,
-        name: p.name,
-        color: p.color,
-        estimatedHours: p.estimatedHours,
-        deadline: p.deadline,
-      })),
-    });
+    if (mode === 'schedule') {
+      // Both fields: run the full scheduling algorithm
+      const result = calculateSchedule({
+        estimatedHours: Number(formData.estimatedHours),
+        deadline: formData.deadline,
+        maxDailyHours: Number(formData.maxDailyHours),
+        workDays: settings.workDays,
+        dailyGoalHours: settings.dailyGoalHours,
+        existingSchedules: schedules,
+        activeProjects: activeProjects
+          .filter((p) => p.deadline !== undefined)
+          .map((p) => ({
+            id: p.id,
+            name: p.name,
+            color: p.color,
+            estimatedHours: p.estimatedHours ?? 0,
+            deadline: p.deadline!,
+          })),
+      });
+      setSuggestion(result);
+      setStep(2);
+      return;
+    }
 
-    setSuggestion(result);
-    setStep(2);
+    // All other modes: create project directly
+    createProject();
+  };
+
+  const createProject = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+
+    try {
+      const projectId = projectIdRef.current;
+      const now = new Date().toISOString();
+      const maxDaily = Number(formData.maxDailyHours);
+
+      const projectData: Parameters<typeof db.projects.add>[0] = {
+        id: projectId,
+        name: formData.name.trim(),
+        color: formData.color,
+        maxDailyHours: maxDaily,
+        status: 'active',
+        createdAt: now,
+      };
+
+      if (hasEstimate) {
+        projectData.estimatedHours = Number(formData.estimatedHours);
+      }
+
+      if (hasDeadline) {
+        projectData.deadline = formData.deadline;
+      }
+
+      // For estimate-only mode, calculate the implied deadline
+      if (mode === 'estimate-only') {
+        const totalHours = Number(formData.estimatedHours);
+        const workDaysPerWeek = settings.workDays.length;
+        const hoursPerWeek = maxDaily * workDaysPerWeek;
+        const weeksNeeded = totalHours / hoursPerWeek;
+        const daysNeeded = Math.ceil(weeksNeeded * 7);
+        const impliedDeadline = new Date();
+        impliedDeadline.setDate(impliedDeadline.getDate() + daysNeeded);
+        projectData.deadline = impliedDeadline.toISOString().slice(0, 10);
+      }
+
+      await db.projects.add(projectData);
+
+      // For deadline-only mode, generate schedule entries up to the deadline
+      if (mode === 'deadline-only') {
+        const scheduleItems = generateScheduleToDeadline(
+          projectId, now, maxDaily, formData.deadline, settings.workDays,
+        );
+        if (scheduleItems.length > 0) {
+          await db.schedules.bulkAdd(scheduleItems);
+        }
+      }
+
+      onClose();
+    } catch {
+      // Error handled gracefully
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleConfirmAndApply = async () => {
@@ -118,19 +193,19 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
     try {
       const projectId = projectIdRef.current;
       const now = new Date().toISOString();
+      const maxDaily = Number(formData.maxDailyHours);
 
-      // Create project with pre-generated ID
       await db.projects.add({
         id: projectId,
         name: formData.name.trim(),
         color: formData.color,
         estimatedHours: Number(formData.estimatedHours),
         deadline: formData.deadline,
+        maxDailyHours: maxDaily,
         status: 'active',
         createdAt: now,
       });
 
-      // If suggestion is feasible, create the schedule entries
       if (suggestion && suggestion.feasible) {
         const scheduleItems = suggestion.weeklyAllocations
           .flatMap((week) => week.days)
@@ -151,7 +226,7 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
 
       onClose();
     } catch {
-      // Error handled gracefully — user can retry
+      // Error handled gracefully
     } finally {
       setSubmitting(false);
     }
@@ -164,13 +239,13 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
     try {
       const projectId = projectIdRef.current;
 
-      // Create project only, no schedules
       await db.projects.add({
         id: projectId,
         name: formData.name.trim(),
         color: formData.color,
         estimatedHours: Number(formData.estimatedHours),
         deadline: formData.deadline,
+        maxDailyHours: Number(formData.maxDailyHours),
         status: 'active',
         createdAt: new Date().toISOString(),
       });
@@ -193,7 +268,6 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
         className="bg-white rounded-xl shadow-2xl w-[520px] max-h-[85vh] overflow-y-auto animate-[slideUp_200ms_ease-out]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-center justify-between px-5 pt-4 pb-3 border-b border-gray-100">
           <h2 className="text-sm font-bold text-slate-800">
             {step === 1 ? '新建项目' : '排期建议'}
@@ -212,7 +286,8 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
               formData={formData}
               onUpdateField={updateField}
               isValid={isFormValid}
-              onGenerate={handleGenerateSchedule}
+              modeHint={modeHint}
+              onSubmit={handleSubmit}
               onCancel={onClose}
             />
           ) : (
@@ -232,6 +307,51 @@ export function NewProjectModal({ open, onClose }: NewProjectModalProps) {
 }
 
 // ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+function generateScheduleToDeadline(
+  projectId: string,
+  now: string,
+  maxDailyHours: number,
+  deadline: string,
+  workDays: number[],
+) {
+  const items: Array<{
+    id: string;
+    projectId: string;
+    date: string;
+    plannedHours: number;
+    isAutoGenerated: boolean;
+    createdAt: string;
+  }> = [];
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const deadlineDate = new Date(deadline);
+  deadlineDate.setHours(23, 59, 59, 999);
+
+  const cursor = new Date(today);
+  cursor.setDate(cursor.getDate() + 1);
+
+  while (cursor <= deadlineDate) {
+    if (workDays.includes(cursor.getDay())) {
+      items.push({
+        id: crypto.randomUUID(),
+        projectId,
+        date: cursor.toISOString().slice(0, 10),
+        plannedHours: maxDailyHours,
+        isAutoGenerated: true,
+        createdAt: now,
+      });
+    }
+    cursor.setDate(cursor.getDate() + 1);
+  }
+
+  return items;
+}
+
+// ---------------------------------------------------------------------------
 // Step 1 — Project Form
 // ---------------------------------------------------------------------------
 
@@ -239,7 +359,8 @@ interface StepOneFormProps {
   formData: FormData;
   onUpdateField: <K extends keyof FormData>(field: K, value: FormData[K]) => void;
   isValid: boolean;
-  onGenerate: () => void;
+  modeHint: string;
+  onSubmit: () => void;
   onCancel: () => void;
 }
 
@@ -247,7 +368,8 @@ function StepOneForm({
   formData,
   onUpdateField,
   isValid,
-  onGenerate,
+  modeHint,
+  onSubmit,
   onCancel,
 }: StepOneFormProps) {
   return (
@@ -289,10 +411,11 @@ function StepOneForm({
         </div>
       </div>
 
-      {/* Estimated Hours */}
+      {/* Estimated Hours — optional */}
       <div>
         <label className="block text-xs font-medium text-gray-700 mb-1">
           预估工时 (小时)
+          <span className="text-gray-400 font-normal ml-1">选填</span>
         </label>
         <input
           type="number"
@@ -305,10 +428,11 @@ function StepOneForm({
         />
       </div>
 
-      {/* Deadline */}
+      {/* Deadline — optional */}
       <div>
         <label className="block text-xs font-medium text-gray-700 mb-1">
           截止日期
+          <span className="text-gray-400 font-normal ml-1">选填</span>
         </label>
         <input
           type="date"
@@ -319,7 +443,7 @@ function StepOneForm({
         />
       </div>
 
-      {/* Max Daily Hours */}
+      {/* Max Daily Hours — always required */}
       <div>
         <label className="block text-xs font-medium text-gray-700 mb-1">
           每天最多投入 (小时)
@@ -335,6 +459,11 @@ function StepOneForm({
         />
       </div>
 
+      {/* Mode hint */}
+      <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-2.5">
+        <p className="text-[10px] text-indigo-700">{modeHint}</p>
+      </div>
+
       {/* Actions */}
       <div className="flex justify-end gap-2 pt-2">
         <button
@@ -344,11 +473,11 @@ function StepOneForm({
           取消
         </button>
         <button
-          onClick={onGenerate}
+          onClick={onSubmit}
           disabled={!isValid}
           className="px-4 py-1.5 text-xs text-white bg-indigo-500 hover:bg-indigo-600 rounded-lg cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          生成排期建议 &rarr;
+          创建项目
         </button>
       </div>
     </div>
@@ -356,7 +485,7 @@ function StepOneForm({
 }
 
 // ---------------------------------------------------------------------------
-// Step 2 — Schedule Suggestion
+// Step 2 — Schedule Suggestion (only shown when both fields are filled)
 // ---------------------------------------------------------------------------
 
 interface StepTwoSuggestionProps {
@@ -385,7 +514,6 @@ function StepTwoSuggestion({
 
   return (
     <div className="space-y-4">
-      {/* Info Banner — Summary */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
         <p className="text-xs text-blue-800 leading-relaxed">
           需 {formData.estimatedHours}h，截止前 {suggestion.totalDays} 天可用。
@@ -393,7 +521,6 @@ function StepTwoSuggestion({
         </p>
       </div>
 
-      {/* Not Feasible Warning */}
       {!suggestion.feasible && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-3">
           <p className="text-xs text-red-800 font-medium mb-1">
@@ -407,7 +534,6 @@ function StepTwoSuggestion({
         </div>
       )}
 
-      {/* Weekly Allocation Table */}
       {suggestion.feasible && suggestion.weeklyAllocations.length > 0 && (
         <div className="border border-gray-200 rounded-lg overflow-hidden">
           <table className="w-full text-[10px]">
@@ -461,7 +587,6 @@ function StepTwoSuggestion({
         </div>
       )}
 
-      {/* Compression Warning */}
       {suggestion.feasible && suggestion.compressedProjects.length > 0 && (
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
           <p className="text-xs text-amber-800 font-medium mb-1">
@@ -482,7 +607,6 @@ function StepTwoSuggestion({
         </div>
       )}
 
-      {/* General Warnings */}
       {suggestion.feasible &&
         suggestion.warnings.map((w, i) => (
           <div
@@ -493,7 +617,6 @@ function StepTwoSuggestion({
           </div>
         ))}
 
-      {/* Actions */}
       <div className="flex justify-between pt-2">
         <button
           onClick={onBack}

@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useProjects } from '../../hooks/useProjects';
 import { useSchedules } from '../../hooks/useSchedules';
 import { useTimeEntries } from '../../hooks/useTimeEntries';
+import { useSettings } from '../../hooks/useSettings';
 import { getWeekDates, formatDate } from '../../utils/time';
 
 const DAY_LABELS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
@@ -15,6 +16,7 @@ export function Timeline() {
   const { activeProjects } = useProjects();
   const { schedules, upsert } = useSchedules();
   const { entries } = useTimeEntries();
+  const { settings } = useSettings();
 
   const [currentWeekStart, setCurrentWeekStart] = useState(() => {
     const now = new Date();
@@ -58,21 +60,35 @@ export function Timeline() {
     return map;
   }, [weekEntries]);
 
+  // Date string for each day in the week
+  const dateStrings = useMemo(
+    () => weekDates.map(d => d.toISOString().slice(0, 10)),
+    [weekDates],
+  );
+
   // Planned hours per project+date from schedules
+  // For projects without explicit schedules, fall back to maxDailyHours on work days
   const plannedHoursMap = useMemo(() => {
     const map: Record<string, number> = {};
     for (const s of weekSchedules) {
       const key = `${s.projectId}::${s.date}`;
       map[key] = s.plannedHours;
     }
+    // Auto-fill long-term projects on work days
+    for (const project of activeProjects) {
+      const maxDaily = project.maxDailyHours ?? 3;
+      for (let i = 0; i < 7; i++) {
+        const dateStr = dateStrings[i];
+        const key = `${project.id}::${dateStr}`;
+        if (map[key] !== undefined) continue;
+        const dayOfWeek = weekDates[i].getDay();
+        if (settings.workDays.includes(dayOfWeek)) {
+          map[key] = maxDaily;
+        }
+      }
+    }
     return map;
-  }, [weekSchedules]);
-
-  // Date string for each day in the week
-  const dateStrings = useMemo(
-    () => weekDates.map(d => d.toISOString().slice(0, 10)),
-    [weekDates],
-  );
+  }, [weekSchedules, activeProjects, dateStrings, weekDates, settings.workDays]);
 
   // Check which days are today
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -231,6 +247,7 @@ export function Timeline() {
             <tbody>
               {activeProjects.map(project => {
                 let weeklyTotal = 0;
+                const isLongterm = project.deadline === undefined && (project.estimatedHours === undefined || project.estimatedHours === 0);
 
                 return (
                   <tr key={project.id}>
@@ -244,6 +261,9 @@ export function Timeline() {
                         <span className="text-xs text-slate-700 truncate max-w-[80px]">
                           {project.name}
                         </span>
+                        {isLongterm && (
+                          <span className="text-[8px] text-indigo-400 shrink-0">∞</span>
+                        )}
                       </div>
                     </td>
 
@@ -256,6 +276,7 @@ export function Timeline() {
                         editingCell?.projectId === project.id &&
                         editingCell?.date === dateStr;
                       const isToday = dateStr === todayStr;
+                      const hasExplicitSchedule = weekSchedules.some(s => s.projectId === project.id && s.date === dateStr);
 
                       weeklyTotal += planned;
 
@@ -293,7 +314,9 @@ export function Timeline() {
                           ) : planned > 0 ? (
                             <button
                               onClick={() => handleCellClick(project.id, dateStr)}
-                              className="w-full py-1 px-1 rounded text-xs font-medium border border-dashed cursor-pointer hover:opacity-80 transition-opacity"
+                              className={`w-full py-1 px-1 rounded text-xs font-medium border border-dashed cursor-pointer hover:opacity-80 transition-opacity ${
+                                isLongterm && !hasExplicitSchedule ? 'italic opacity-70' : ''
+                              }`}
                               style={{
                                 backgroundColor: `${project.color}40`,
                                 borderColor: project.color,

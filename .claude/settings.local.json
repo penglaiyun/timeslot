@@ -5,7 +5,20 @@
       "Bash(npm install *)",
       "Bash(npm run *)",
       "Bash(timeout 10 npx vite --host)",
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(mkdir -p out)",
+      "Bash(npx remotion *)",
+      "WebSearch",
+      "Bash(pip show *)",
+      "Bash(ffmpeg -version)",
+      "Bash(pip install *)",
+      "Bash(choco install *)",
+      "Bash(python gen_voiceover.py)",
+      "Bash(python -m pip install edge-tts)",
+      "Bash(ffprobe -i f:/Work/Console/video/out/voiceover.mp3 -show_entries format=duration -v quiet -of csv=\"p=0\")",
+      "Bash(ffmpeg -y -i timeslot.mp4 -i voiceover.mp3 -filter_complex \"[1:a]atempo=1.072,volume=1.0[aout]\" -map 0:v -map \"[aout]\" -c:v copy -shortest timeslot-final.mp4)",
+      "Bash(npx vite *)",
+      "Bash(git add *)"
     ]
   }
 }

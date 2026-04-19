@@ -3,12 +3,12 @@ import { useProjects } from '../../hooks/useProjects';
 import { useTimeEntries } from '../../hooks/useTimeEntries';
 import { useTimer } from '../../hooks/useTimer';
 import { ProjectCard } from './ProjectCard';
-import { TodayDetail } from './TodayDetail';
+import { WeeklySchedule } from '../schedule/WeeklySchedule';
 import { NewProjectModal } from '../projects/NewProjectModal';
 
 export function Dashboard() {
   const { activeProjects, projects } = useProjects();
-  const { entries, activeEntry, createManualEntry } = useTimeEntries();
+  const { entries, createManualEntry } = useTimeEntries();
   const { start, activeProjectId } = useTimer();
 
   const [showNewProject, setShowNewProject] = useState(false);
@@ -30,9 +30,9 @@ export function Dashboard() {
   };
 
   return (
-    <div className="flex gap-0 min-h-[calc(100vh-80px)]">
+    <div className="flex gap-0 h-[calc(100vh-40px)]">
       {/* Left Panel - Projects */}
-      <div className="flex-1 border-r border-gray-200 p-3 bg-white">
+      <div className="flex-1 border-r border-gray-200 p-3 bg-white overflow-y-auto">
         <div className="flex justify-between items-center mb-3">
           <span className="text-xs font-bold text-slate-800">项目总览</span>
           <button
@@ -70,13 +70,8 @@ export function Dashboard() {
       </div>
 
       {/* Right Panel */}
-      <div className="flex-1 p-3 bg-gray-50/50">
-        <TodayDetail
-          entries={entries}
-          activeEntry={activeEntry}
-          projects={projects}
-          onManualEntry={() => setShowManualEntry(true)}
-        />
+      <div className="flex-1 bg-gray-50/50 overflow-hidden">
+        <WeeklySchedule />
 
         {/* Manual Entry Form */}
         {showManualEntry && (

@@ -4,6 +4,8 @@ import type { Project } from '../../types';
 import { useSettings } from '../../hooks/useSettings';
 import { getWorkDays, formatDate } from '../../utils/time';
 
+const DEFAULT_MAX_DAILY = 3;
+
 interface ProjectCardProps {
   project: Project;
   isTimerActive: boolean;
@@ -15,9 +17,63 @@ export function ProjectCard({ project, isTimerActive, onStartTimer, totalUsedHou
   const { settings } = useSettings();
   const { workDays, dailyGoalHours } = settings;
 
+  const hasDeadline = project.deadline !== undefined;
+  const hasEstimate = project.estimatedHours !== undefined && project.estimatedHours > 0;
+  const isLongterm = !hasDeadline && !hasEstimate;
+  const maxDaily = project.maxDailyHours ?? DEFAULT_MAX_DAILY;
+
   const derived = useMemo(() => {
     const usedHours = totalUsedHours;
-    const estimatedHours = project.estimatedHours;
+
+    if (!hasDeadline && !hasEstimate) {
+      // Long-term: no deadline, no estimate
+      return {
+        usedHours,
+        remainingHours: 0,
+        progressPercent: 0,
+        remainingDays: 0,
+        isDeadlineSoon: false,
+        dailyNeeded: maxDaily,
+        isOnTrack: true,
+      };
+    }
+
+    if (!hasEstimate && hasDeadline) {
+      // Deadline-only: fill maxDailyHours until deadline
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayStr = today.toISOString().slice(0, 10);
+      const remainingDays = Math.max(1, getWorkDays(todayStr, project.deadline!, workDays));
+      const impliedTotal = remainingDays * maxDaily;
+
+      return {
+        usedHours,
+        remainingHours: Math.max(0, impliedTotal - usedHours),
+        progressPercent: impliedTotal > 0 ? Math.min(100, (usedHours / impliedTotal) * 100) : 0,
+        remainingDays,
+        isDeadlineSoon: remainingDays <= 3,
+        dailyNeeded: maxDaily,
+        isOnTrack: true,
+      };
+    }
+
+    if (hasEstimate && !hasDeadline) {
+      // Estimate-only: deadline was auto-calculated
+      return {
+        usedHours,
+        remainingHours: Math.max(0, project.estimatedHours! - usedHours),
+        progressPercent: project.estimatedHours! > 0
+          ? Math.min(100, (usedHours / project.estimatedHours!) * 100)
+          : 0,
+        remainingDays: 0,
+        isDeadlineSoon: false,
+        dailyNeeded: maxDaily,
+        isOnTrack: usedHours <= project.estimatedHours!,
+      };
+    }
+
+    // Both: full scheduling
+    const estimatedHours = project.estimatedHours!;
     const remainingHours = Math.max(0, estimatedHours - usedHours);
     const progressPercent = estimatedHours > 0
       ? Math.min(100, (usedHours / estimatedHours) * 100)
@@ -25,13 +81,12 @@ export function ProjectCard({ project, isTimerActive, onStartTimer, totalUsedHou
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const deadlineDate = new Date(project.deadline);
+    const deadlineDate = new Date(project.deadline!);
     deadlineDate.setHours(23, 59, 59, 999);
 
     const todayStr = today.toISOString().slice(0, 10);
-    const deadlineStr = project.deadline;
 
-    const remainingDays = Math.max(1, getWorkDays(todayStr, deadlineStr, workDays));
+    const remainingDays = Math.max(1, getWorkDays(todayStr, project.deadline!, workDays));
 
     const daysUntilDeadline = Math.ceil(
       (deadlineDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
@@ -50,7 +105,7 @@ export function ProjectCard({ project, isTimerActive, onStartTimer, totalUsedHou
       dailyNeeded,
       isOnTrack,
     };
-  }, [totalUsedHours, project.estimatedHours, project.deadline, workDays, dailyGoalHours]);
+  }, [totalUsedHours, project.estimatedHours, project.deadline, maxDaily, hasDeadline, hasEstimate, workDays, dailyGoalHours]);
 
   const isPaused = project.status === 'paused';
 
@@ -95,45 +150,94 @@ export function ProjectCard({ project, isTimerActive, onStartTimer, totalUsedHou
       </div>
 
       {/* Info line */}
-      <div className="text-[10px] text-gray-500 mb-2 flex flex-wrap gap-x-1">
-        <span>预估 {formatHours(project.estimatedHours)}</span>
-        <span>·</span>
-        <span>已用 {formatHours(derived.usedHours)}</span>
-        <span>·</span>
-        <span>剩余 {formatHours(derived.remainingHours)}</span>
-        <span>·</span>
-        <span className={deadlineColor}>截止 {formatDate(project.deadline)}</span>
-      </div>
+      {isLongterm ? (
+        <div className="text-[10px] text-gray-500 mb-2 flex flex-wrap gap-x-1">
+          <span>每日 {formatHours(maxDaily)}</span>
+          <span>·</span>
+          <span>累计 {formatHours(derived.usedHours)}</span>
+          <span>·</span>
+          <span className="text-indigo-500">长期项目</span>
+        </div>
+      ) : (
+        <div className="text-[10px] text-gray-500 mb-2 flex flex-wrap gap-x-1">
+          {hasEstimate && (
+            <>
+              <span>预估 {formatHours(project.estimatedHours!)}</span>
+              <span>·</span>
+              <span>已用 {formatHours(derived.usedHours)}</span>
+              <span>·</span>
+              <span>剩余 {formatHours(derived.remainingHours)}</span>
+              <span>·</span>
+            </>
+          )}
+          {!hasEstimate && hasDeadline && (
+            <>
+              <span>已用 {formatHours(derived.usedHours)}</span>
+              <span>·</span>
+              <span>每日 {formatHours(maxDaily)}</span>
+              <span>·</span>
+            </>
+          )}
+          {hasDeadline && (
+            <span className={deadlineColor}>截止 {formatDate(project.deadline!)}</span>
+          )}
+          {!hasDeadline && hasEstimate && (
+            <span className="text-indigo-500">按需推进</span>
+          )}
+        </div>
+      )}
 
-      {/* Progress bar */}
-      <div className="w-full bg-gray-200 rounded-full h-1 mb-1.5">
-        <div
-          className="h-1 rounded-full transition-all duration-300"
-          style={{
-            width: `${derived.progressPercent}%`,
-            backgroundColor: project.color,
-          }}
-        />
-      </div>
+      {/* Progress bar — only when we have an estimate */}
+      {hasEstimate && (
+        <div className="w-full bg-gray-200 rounded-full h-1 mb-1.5">
+          <div
+            className="h-1 rounded-full transition-all duration-300"
+            style={{
+              width: `${derived.progressPercent}%`,
+              backgroundColor: project.color,
+            }}
+          />
+        </div>
+      )}
 
       {/* Bottom row */}
       <div className="flex items-center justify-between text-[10px]">
-        <span className="text-gray-500">
-          {Math.round(derived.progressPercent)}%
-        </span>
-        <div className="flex items-center gap-1">
+        {isLongterm ? (
+          <span className="text-gray-500">累计投入</span>
+        ) : hasEstimate ? (
           <span className="text-gray-500">
-            日均 {formatHours(Math.round(derived.dailyNeeded * 10) / 10)}
+            {Math.round(derived.progressPercent)}%
           </span>
-          {derived.remainingHours > 0 && (
-            <span className={derived.isOnTrack ? 'text-gray-400' : 'text-red-500 font-medium'}>
-              {derived.isOnTrack ? '可完成' : '需加速'}
+        ) : (
+          <span className="text-gray-500">
+            {formatHours(derived.usedHours)} 已投入
+          </span>
+        )}
+        <div className="flex items-center gap-1">
+          {isLongterm ? (
+            <span className="text-gray-500">
+              {formatHours(derived.usedHours)}
+            </span>
+          ) : hasEstimate ? (
+            <>
+              <span className="text-gray-500">
+                日均 {formatHours(Math.round(derived.dailyNeeded * 10) / 10)}
+              </span>
+              {derived.remainingHours > 0 && (
+                <span className={derived.isOnTrack ? 'text-gray-400' : 'text-red-500 font-medium'}>
+                  {derived.isOnTrack ? '可完成' : '需加速'}
+                </span>
+              )}
+            </>
+          ) : (
+            <span className="text-gray-500">
+              日均 {formatHours(maxDaily)}
             </span>
           )}
         </div>
       </div>
 
-      {/* Start timer button - only for active projects not currently being timed */}
+      {/* Start timer button */}
       {project.status === 'active' && !isTimerActive && (
         <button
           onClick={() => onStartTimer(project.id)}
