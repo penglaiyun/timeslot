@@ -32,7 +32,7 @@ interface PendingAction {
 
 export function WeeklySchedule() {
   const { activeProjects } = useProjects();
-  const { timeSlots, createSlotForced, moveSlot, deleteSlots, findConflicts, autoAdjustConflicts } = useTimeSlots();
+  const { timeSlots, createSlotForced, moveSlot, deleteSlot, deleteSlots, findConflicts, autoAdjustConflicts } = useTimeSlots();
   const { entries } = useTimeEntries();
   const { schedules } = useSchedules();
 
@@ -59,10 +59,8 @@ export function WeeklySchedule() {
   useEffect(() => {
     const el = firstCellRef.current;
     if (!el) return;
-    const observer = new ResizeObserver(entries => {
-      for (const entry of entries) {
-        setCellSize(Math.floor(entry.contentRect.width));
-      }
+    const observer = new ResizeObserver(() => {
+      setCellSize(el.offsetWidth);
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -394,6 +392,7 @@ export function WeeklySchedule() {
                           color={proj.color}
                           name={proj.name}
                           isDragging={isDragging}
+                          onDelete={() => deleteSlot(slot.id)}
                         />
                       );
                     })}
@@ -508,11 +507,12 @@ export function WeeklySchedule() {
 // Schedule Block
 // ---------------------------------------------------------------------------
 
-function ScheduleBlock({ slot, color, name, isDragging }: {
+function ScheduleBlock({ slot, color, name, isDragging, onDelete }: {
   slot: TimeSlot;
   color: string;
   name: string;
   isDragging?: boolean;
+  onDelete: () => void;
 }) {
   return (
     <div
@@ -543,6 +543,13 @@ function ScheduleBlock({ slot, color, name, isDragging }: {
       >
         <div className="w-0.5 h-3 bg-white/70 rounded-full" />
       </div>
+      {/* Delete button */}
+      <button
+        onClick={(e) => { e.stopPropagation(); onDelete(); }}
+        className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-white/80 text-gray-500 hover:bg-red-500 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-30 cursor-pointer text-[10px] leading-none"
+      >
+        ×
+      </button>
     </div>
   );
 }
