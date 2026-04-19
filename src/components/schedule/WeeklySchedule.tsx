@@ -3,6 +3,7 @@ import { useProjects } from '../../hooks/useProjects';
 import { useTimeSlots } from '../../hooks/useTimeSlots';
 import { useTimeEntries } from '../../hooks/useTimeEntries';
 import { useSchedules } from '../../hooks/useSchedules';
+import { useTimer } from '../../hooks/useTimer';
 import { getWeekDates, formatDate, formatTime, formatDuration } from '../../utils/time';
 import type { TimeSlot } from '../../types';
 
@@ -35,6 +36,7 @@ export function WeeklySchedule() {
   const { timeSlots, createSlotForced, moveSlot, deleteSlot, deleteSlots, findConflicts, autoAdjustConflicts } = useTimeSlots();
   const { entries } = useTimeEntries();
   const { schedules } = useSchedules();
+  const { activeProjectId } = useTimer();
 
   const [currentWeekStart, setCurrentWeekStart] = useState(() => {
     const now = new Date();
@@ -392,10 +394,14 @@ export function WeeklySchedule() {
                           color={proj.color}
                           name={proj.name}
                           isDragging={isDragging}
+                          isActiveTimer={activeProjectId === slot.projectId}
                           onDelete={() => deleteSlot(slot.id)}
                         />
                       );
                     })}
+
+                    {/* Current time indicator */}
+                    {isToday && <CurrentTimeIndicator />}
 
                     {/* Drag preview */}
                     {dragPreview && dragPreview.date === dateStr && (() => {
@@ -507,17 +513,18 @@ export function WeeklySchedule() {
 // Schedule Block
 // ---------------------------------------------------------------------------
 
-function ScheduleBlock({ slot, color, name, isDragging, onDelete }: {
+function ScheduleBlock({ slot, color, name, isDragging, isActiveTimer, onDelete }: {
   slot: TimeSlot;
   color: string;
   name: string;
   isDragging?: boolean;
+  isActiveTimer?: boolean;
   onDelete: () => void;
 }) {
   return (
     <div
       data-slot-id={slot.id}
-      className={`absolute top-0.5 bottom-0.5 rounded cursor-grab active:cursor-grabbing z-10 flex items-center justify-center overflow-hidden group transition-opacity ${isDragging ? 'opacity-30' : 'opacity-100'}`}
+      className={`absolute top-0.5 bottom-0.5 rounded cursor-grab active:cursor-grabbing z-10 flex items-center justify-center overflow-hidden group transition-opacity ${isDragging ? 'opacity-30' : 'opacity-100'} ${isActiveTimer ? 'ring-2 ring-white ring-offset-1 animate-pulse' : ''}`}
       style={{
         left: `${(slot.startHour / 24) * 100}%`,
         width: `${((slot.endHour - slot.startHour) / 24) * 100}%`,
@@ -555,8 +562,36 @@ function ScheduleBlock({ slot, color, name, isDragging, onDelete }: {
 }
 
 // ---------------------------------------------------------------------------
-// Project Picker
+// Current Time Indicator
 // ---------------------------------------------------------------------------
+
+function CurrentTimeIndicator() {
+  const [position, setPosition] = useState(() => {
+    const now = new Date();
+    const fraction = (now.getHours() + now.getMinutes() / 60) / 24;
+    return fraction;
+  });
+
+  useEffect(() => {
+    const update = () => {
+      const now = new Date();
+      const fraction = (now.getHours() + now.getMinutes() / 60) / 24;
+      setPosition(fraction);
+    };
+    update();
+    const interval = setInterval(update, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div
+      className="absolute top-0 bottom-0 w-0.5 bg-red-400 z-15 pointer-events-none"
+      style={{ left: `${position * 100}%` }}
+    >
+      <div className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-red-400" />
+    </div>
+  );
+}
 
 function ProjectPicker({ projects, onCreate, onClose, date, startHour, endHour }: {
   projects: Array<{ id: string; name: string; color: string }>;
