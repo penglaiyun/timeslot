@@ -71,6 +71,12 @@ export function WeeklySchedule() {
   const weekDates = useMemo(() => getWeekDates(currentWeekStart), [currentWeekStart]);
   const dateStrings = useMemo(() => weekDates.map(d => d.toISOString().slice(0, 10)), [weekDates]);
   const todayStr = new Date().toISOString().slice(0, 10);
+  // Today's date matching the same format as dateStrings (local midnight → ISO)
+  const todayDateStr = useMemo(() => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d.toISOString().slice(0, 10);
+  }, []);
 
   // Today's stats
   const todayStats = useMemo(() => {
@@ -98,6 +104,20 @@ export function WeeklySchedule() {
       .filter(e => e.startTime.slice(0, 10) === todayStr)
       .sort((a, b) => a.startTime.localeCompare(b.startTime));
   }, [entries, todayStr]);
+
+  // Current time as fractional hour (e.g., 14.5 = 14:30)
+  const [nowHour, setNowHour] = useState(() => {
+    const n = new Date();
+    return n.getHours() + n.getMinutes() / 60;
+  });
+  useEffect(() => {
+    const update = () => {
+      const n = new Date();
+      setNowHour(n.getHours() + n.getMinutes() / 60);
+    };
+    const id = setInterval(update, 60000);
+    return () => clearInterval(id);
+  }, []);
 
   // Group slots by date
   const slotsByDate = useMemo(() => {
@@ -387,6 +407,14 @@ export function WeeklySchedule() {
                       const isDragging = !!(dragMode && slot.id === dragSlotId);
                       const proj = projectMap[slot.projectId];
                       if (!proj) return null;
+                      const isTodaySlot = slot.date === todayDateStr;
+                      let progress = 0;
+                      if (isTodaySlot) {
+                        const elapsed = Math.max(0, Math.min(slot.endHour, nowHour) - slot.startHour);
+                        progress = (slot.endHour - slot.startHour) > 0 ? elapsed / (slot.endHour - slot.startHour) : 0;
+                      } else if (slot.date < todayDateStr) {
+                        progress = 1;
+                      }
                       return (
                         <ScheduleBlock
                           key={slot.id}
@@ -395,6 +423,7 @@ export function WeeklySchedule() {
                           name={proj.name}
                           isDragging={isDragging}
                           isActiveTimer={activeProjectId === slot.projectId}
+                          progress={progress}
                           onDelete={() => deleteSlot(slot.id)}
                         />
                       );
@@ -513,12 +542,13 @@ export function WeeklySchedule() {
 // Schedule Block
 // ---------------------------------------------------------------------------
 
-function ScheduleBlock({ slot, color, name, isDragging, isActiveTimer, onDelete }: {
+function ScheduleBlock({ slot, color, name, isDragging, isActiveTimer, progress, onDelete }: {
   slot: TimeSlot;
   color: string;
   name: string;
   isDragging?: boolean;
   isActiveTimer?: boolean;
+  progress?: number;
   onDelete: () => void;
 }) {
   return (
@@ -550,6 +580,15 @@ function ScheduleBlock({ slot, color, name, isDragging, isActiveTimer, onDelete 
       >
         <div className="w-0.5 h-3 bg-white/70 rounded-full" />
       </div>
+      {/* Progress bar */}
+      {progress != null && progress > 0 && (
+        <div className="absolute bottom-0.5 left-1 right-1 h-1 rounded-full bg-white/25 overflow-hidden pointer-events-none">
+          <div
+            className="h-full rounded-full bg-white/70 transition-all duration-300"
+            style={{ width: `${Math.min(100, progress * 100)}%` }}
+          />
+        </div>
+      )}
       {/* Delete button */}
       <button
         onClick={(e) => { e.stopPropagation(); onDelete(); }}
