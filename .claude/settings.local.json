@@ -18,7 +18,8 @@
       "Bash(ffprobe -i f:/Work/Console/video/out/voiceover.mp3 -show_entries format=duration -v quiet -of csv=\"p=0\")",
       "Bash(ffmpeg -y -i timeslot.mp4 -i voiceover.mp3 -filter_complex \"[1:a]atempo=1.072,volume=1.0[aout]\" -map 0:v -map \"[aout]\" -c:v copy -shortest timeslot-final.mp4)",
       "Bash(npx vite *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(gh auth *)"
     ]
   }
 }
