@@ -1,18 +1,28 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef, useCallback } from 'react';
 import { useProjects } from '../../hooks/useProjects';
 import { useTimeEntries } from '../../hooks/useTimeEntries';
 import { useTimer } from '../../hooks/useTimer';
 import { ProjectCard } from './ProjectCard';
 import { WeeklySchedule } from '../schedule/WeeklySchedule';
 import { NewProjectModal } from '../projects/NewProjectModal';
-
 export function Dashboard() {
-  const { activeProjects, projects } = useProjects();
+  const { activeProjects, pausedProjects, reorderProjects } = useProjects();
   const { entries, createManualEntry } = useTimeEntries();
   const { start, activeProjectId } = useTimer();
 
   const [showNewProject, setShowNewProject] = useState(false);
   const [showManualEntry, setShowManualEntry] = useState(false);
+
+  // Drag state
+  const draggedIdRef = useRef<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const [dragOverPos, setDragOverPos] = useState<'before' | 'after'>('before');
+
+  // Combined ordered list: active first, then paused
+  const orderedProjects = useMemo(
+    () => [...activeProjects, ...pausedProjects],
+    [activeProjects, pausedProjects],
+  );
 
   // Calculate used hours per project from all time entries
   const projectUsedHours = useMemo(() => {
@@ -29,6 +39,54 @@ export function Dashboard() {
     await start(projectId);
   };
 
+  const handleDragStart = useCallback((id: string) => {
+    draggedIdRef.current = id;
+  }, []);
+
+  const handleDragOver = useCallback(
+    (e: React.DragEvent, targetId: string) => {
+      e.preventDefault();
+      if (targetId === draggedIdRef.current) return;
+      const rect = (e.target as HTMLElement).getBoundingClientRect();
+      const midY = rect.top + rect.height / 2;
+      setDragOverPos(e.clientY < midY ? 'before' : 'after');
+      setDragOverId(targetId);
+    },
+    [],
+  );
+
+  const handleDragLeave = useCallback(() => {
+    setDragOverId(null);
+  }, []);
+
+  const handleDrop = useCallback(
+    async (targetId: string) => {
+      const draggedId = draggedIdRef.current;
+      setDragOverId(null);
+      if (!draggedId || draggedId === targetId) return;
+
+      const list = [...orderedProjects];
+      const fromIdx = list.findIndex(p => p.id === draggedId);
+      const toIdx = list.findIndex(p => p.id === targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
+
+      const [moved] = list.splice(fromIdx, 1);
+      const insertIdx = dragOverPos === 'before' ? toIdx : toIdx + 1;
+      list.splice(insertIdx > fromIdx ? insertIdx - 1 : insertIdx, 0, moved);
+
+      await reorderProjects(list);
+      draggedIdRef.current = null;
+    },
+    [orderedProjects, reorderProjects, dragOverPos],
+  );
+
+  const handleDragEnd = useCallback(() => {
+    draggedIdRef.current = null;
+    setDragOverId(null);
+  }, []);
+
+  const isEmpty = orderedProjects.length === 0;
+
   return (
     <div className="flex gap-0 h-[calc(100vh-40px)]">
       {/* Left Panel - Projects */}
@@ -43,26 +101,24 @@ export function Dashboard() {
           </button>
         </div>
         <div className="space-y-2">
-          {activeProjects.map(project => (
+          {orderedProjects.map(project => (
             <ProjectCard
               key={project.id}
               project={project}
               isTimerActive={activeProjectId === project.id}
               onStartTimer={handleStartTimer}
               totalUsedHours={projectUsedHours[project.id] ?? 0}
-            />
-          ))}
-          {projects.filter(p => p.status === 'paused').map(project => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              isTimerActive={false}
-              onStartTimer={() => {}}
-              totalUsedHours={projectUsedHours[project.id] ?? 0}
+              isDragOver={dragOverId === project.id}
+              dragOverPos={dragOverPos}
+              onDragStart={handleDragStart}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              onDragEnd={handleDragEnd}
             />
           ))}
         </div>
-        {activeProjects.length === 0 && projects.filter(p => p.status === 'paused').length === 0 && (
+        {isEmpty && (
           <div className="text-center text-gray-400 text-sm py-8">
             暂无活跃项目，点击&quot;新项目&quot;开始
           </div>

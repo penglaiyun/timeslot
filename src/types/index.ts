@@ -9,6 +9,7 @@ export interface Project {
   maxDailyHours?: number; // max hours to allocate per day, default 3
   status: ProjectStatus;
   createdAt: string; // ISO datetime string
+  sortOrder?: number; // display order, lower = higher
 }
 
 export interface TimeEntry {

@@ -11,9 +11,28 @@ interface ProjectCardProps {
   isTimerActive: boolean;
   onStartTimer: (id: string) => void;
   totalUsedHours: number;
+  isDragOver?: boolean;
+  dragOverPos?: 'before' | 'after';
+  onDragStart?: (id: string) => void;
+  onDragOver?: (e: React.DragEvent, id: string) => void;
+  onDragLeave?: () => void;
+  onDrop?: (id: string) => void;
+  onDragEnd?: () => void;
 }
 
-export function ProjectCard({ project, isTimerActive, onStartTimer, totalUsedHours }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  isTimerActive,
+  onStartTimer,
+  totalUsedHours,
+  isDragOver = false,
+  dragOverPos = 'before',
+  onDragStart,
+  onDragOver,
+  onDragLeave,
+  onDrop,
+  onDragEnd,
+}: ProjectCardProps) {
   const { settings } = useSettings();
   const { workDays, dailyGoalHours } = settings;
 
@@ -121,8 +140,17 @@ export function ProjectCard({ project, isTimerActive, onStartTimer, totalUsedHou
 
   return (
     <div
-      className={`rounded-lg p-3 ${borderClass} ${isPaused ? 'opacity-50' : ''} transition-colors`}
+      draggable
+      onDragStart={() => onDragStart?.(project.id)}
+      onDragOver={(e) => onDragOver?.(e, project.id)}
+      onDragLeave={onDragLeave}
+      onDrop={() => onDrop?.(project.id)}
+      onDragEnd={onDragEnd}
+      className={`relative rounded-lg p-3 ${borderClass} ${isPaused ? 'opacity-50' : ''} transition-colors cursor-grab active:cursor-grabbing active:opacity-60`}
     >
+      {isDragOver && dragOverPos === 'before' && (
+        <div className="absolute -top-1 left-2 right-2 h-0.5 rounded-full bg-indigo-500" />
+      )}
       {/* Top row: color dot + name + status badge */}
       <div className="flex items-center justify-between mb-1.5">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -245,6 +273,9 @@ export function ProjectCard({ project, isTimerActive, onStartTimer, totalUsedHou
         >
           ▶ 开始计时
         </button>
+      )}
+      {isDragOver && dragOverPos === 'after' && (
+        <div className="absolute -bottom-1 left-2 right-2 h-0.5 rounded-full bg-indigo-500" />
       )}
     </div>
   );
